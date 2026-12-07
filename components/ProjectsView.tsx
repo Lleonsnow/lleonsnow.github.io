@@ -6,6 +6,8 @@ import styles from "@/app/projects/page.module.css";
 
 export function ProjectsView({ locale }: { locale: Locale }) {
   const site = getSite(locale);
+  const showcased = site.featured.filter((p) => "gallery" in p);
+  const others = site.featured.filter((p) => !("gallery" in p));
 
   return (
     <div className="page shell">
@@ -23,19 +25,17 @@ export function ProjectsView({ locale }: { locale: Locale }) {
         <h2 id="featured-projects" className={styles.titleFeatured}>
           {site.ui.featuredShort}
         </h2>
-        <ProjectList
-          projects={site.featured}
-          showGallery
-          galleryNote={site.ui.galleryNote}
-          mockupNote={site.ui.mockupNote}
-        />
+        <AiCases site={site} items={showcased} />
+        <div className={styles.others}>
+          <ProjectList projects={others} grid mockupNote={site.ui.mockupNote} />
+        </div>
       </section>
 
       <section className={styles.blockMore} aria-labelledby="more-projects">
         <h2 id="more-projects" className={styles.titleMore}>
           {site.ui.more}
         </h2>
-        <ProjectList projects={site.more} compact />
+        <ProjectList projects={site.more} compact grid showGallery />
       </section>
     </div>
   );

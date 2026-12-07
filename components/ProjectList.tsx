@@ -14,6 +14,7 @@ type Project = {
 type Props = {
   projects: readonly Project[];
   compact?: boolean;
+  grid?: boolean;
   showGallery?: boolean;
   galleryNote?: string;
   mockupNote?: string;
@@ -22,12 +23,17 @@ type Props = {
 export function ProjectList({
   projects,
   compact,
+  grid,
   showGallery,
   galleryNote,
   mockupNote,
 }: Props) {
   return (
-    <ul className={compact ? `${styles.list} ${styles.compact}` : styles.list}>
+    <ul
+      className={[styles.list, compact && styles.compact, grid && styles.grid]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {projects.map((project) => (
         <li key={project.name} className={styles.item}>
           <h3 className={styles.name}>
@@ -47,7 +53,7 @@ export function ProjectList({
           {mockupNote && project.mockupNote ? (
             <p className={styles.mockupNote}>{mockupNote}</p>
           ) : null}
-          {showGallery && !compact && project.gallery?.length ? (
+          {showGallery && project.gallery?.length ? (
             <ProjectGallery
               images={project.gallery}
               label={`${project.name} screenshots`}

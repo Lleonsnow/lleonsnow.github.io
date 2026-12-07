@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AiCases } from "@/components/AiCases";
-import { ProjectList } from "@/components/ProjectList";
 import { ScrambleText } from "@/components/ScrambleText";
 import { getSite } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
@@ -52,7 +51,11 @@ export function HomeView({ locale }: { locale: Locale }) {
         <h2 id="featured-heading" className={styles.sectionTitle}>
           {site.ui.featured}
         </h2>
-        <ProjectList projects={site.featured.slice(0, 4)} />
+        <AiCases
+          site={site}
+          items={site.featured.filter((p) => "gallery" in p).slice(0, 3)}
+          compact
+        />
         <p className={styles.moreLink}>
           <Link href={localizedPath(locale, "/projects")}>
             {site.ui.allProjects}

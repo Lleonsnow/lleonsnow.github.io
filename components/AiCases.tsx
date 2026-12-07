@@ -2,86 +2,131 @@ import Link from "next/link";
 import { BotTerminal } from "@/components/BotTerminal";
 import { CountUp } from "@/components/CountUp";
 import { FlowGraph } from "@/components/FlowGraph";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import type { SiteContent } from "@/content/site";
 import styles from "./AiCases.module.css";
-
-type Props = {
-  site: SiteContent;
-  compact?: boolean;
-  moreHref?: string;
-};
 
 type Metric = {
   value: number;
   label: string;
   prefix?: string;
+  suffix?: string;
   decimals?: number;
 };
 
-export function AiCases({ site, compact, moreHref }: Props) {
+export type CaseItem = {
+  id?: string;
+  kicker?: string;
+  name: string;
+  blurb: string;
+  lead?: string;
+  description?: string;
+  metrics?: readonly Metric[];
+  stack?: string;
+  visual?: "terminal" | "graph";
+  lines?: readonly string[];
+  gallery?: readonly string[];
+  points?: readonly { title: string; text: string }[];
+  note?: string;
+  url?: string | null;
+};
+
+type Props = {
+  site: SiteContent;
+  items?: readonly CaseItem[];
+  compact?: boolean;
+  moreHref?: string;
+};
+
+export function AiCases({ site, items = site.cases, compact, moreHref }: Props) {
   return (
     <div className={styles.cases}>
-      {site.cases.map((item) => (
-        <article key={item.id} className={styles.case}>
-          <div className={styles.inner}>
-            <div className={styles.grid}>
-              <div className={styles.copy}>
-                <p className={styles.kicker}>{item.kicker}</p>
-                <h3 className={styles.name}>{item.name}</h3>
-                <p className={styles.blurb}>{item.blurb}</p>
-                {compact ? null : <p className={styles.lead}>{item.lead}</p>}
-                <div className={styles.metrics}>
-                  {item.metrics.map((metric: Metric) => (
-                    <div key={metric.label} className={styles.metric}>
-                      <span className={styles.value}>
-                        <CountUp
-                          value={metric.value}
-                          locale={site.locale}
-                          prefix={metric.prefix}
-                          decimals={metric.decimals}
-                        />
-                      </span>
-                      <span className={styles.label}>{metric.label}</span>
+      {items.map((item) => {
+        const lead = item.lead ?? item.description;
+        return (
+          <article key={item.id ?? item.name} className={styles.case}>
+            <div className={styles.inner}>
+              <div className={styles.grid}>
+                <div className={styles.copy}>
+                  {item.kicker ? <p className={styles.kicker}>{item.kicker}</p> : null}
+                  <h3 className={styles.name}>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        {item.name}
+                        <span className={styles.ext} aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    ) : (
+                      item.name
+                    )}
+                  </h3>
+                  <p className={styles.blurb}>{item.blurb}</p>
+                  {compact || !lead ? null : <p className={styles.lead}>{lead}</p>}
+                  {item.metrics?.length ? (
+                    <div className={styles.metrics}>
+                      {item.metrics.map((metric) => (
+                        <div key={metric.label} className={styles.metric}>
+                          <span className={styles.value}>
+                            <CountUp
+                              value={metric.value}
+                              locale={site.locale}
+                              prefix={metric.prefix}
+                              decimals={metric.decimals}
+                            />
+                            {metric.suffix}
+                          </span>
+                          <span className={styles.label}>{metric.label}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  ) : null}
+                  {item.stack ? <p className={styles.stack}>{item.stack}</p> : null}
                 </div>
-                <p className={styles.stack}>{item.stack}</p>
+                <div className={styles.visual}>
+                  {item.gallery?.length ? (
+                    <ProjectGallery
+                      images={compact ? item.gallery.slice(0, 1) : item.gallery}
+                      label={`${item.name} screenshots`}
+                      variant="showcase"
+                    />
+                  ) : item.visual === "terminal" ? (
+                    <BotTerminal
+                      lines={item.lines ?? []}
+                      caption={site.ui.caseLog}
+                      replayLabel={site.ui.caseReplay}
+                    />
+                  ) : item.visual === "graph" ? (
+                    <FlowGraph lines={item.lines ?? []} />
+                  ) : null}
+                </div>
               </div>
-              <div className={styles.visual}>
-                {item.visual === "terminal" ? (
-                  <BotTerminal
-                    lines={item.lines}
-                    caption={site.ui.caseLog}
-                    replayLabel={site.ui.caseReplay}
-                  />
-                ) : (
-                  <FlowGraph lines={item.lines} />
-                )}
-              </div>
+
+              {compact ? null : (
+                <>
+                  {item.points?.length ? (
+                    <ul className={styles.points}>
+                      {item.points.map((point) => (
+                        <li key={point.title} className={styles.point}>
+                          <h4>{point.title}</h4>
+                          <p>{point.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {item.note ? <p className={styles.note}>{item.note}</p> : null}
+                </>
+              )}
+
+              {compact && moreHref ? (
+                <p className={styles.more}>
+                  <Link href={moreHref}>{site.ui.caseMore} →</Link>
+                </p>
+              ) : null}
             </div>
-
-            {compact ? null : (
-              <>
-                <ul className={styles.points}>
-                  {item.points.map((point) => (
-                    <li key={point.title} className={styles.point}>
-                      <h4>{point.title}</h4>
-                      <p>{point.text}</p>
-                    </li>
-                  ))}
-                </ul>
-                <p className={styles.note}>{item.note}</p>
-              </>
-            )}
-
-            {compact && moreHref ? (
-              <p className={styles.more}>
-                <Link href={moreHref}>{site.ui.caseMore} →</Link>
-              </p>
-            ) : null}
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   );
 }

@@ -15,12 +15,16 @@ type Props = {
   images: readonly string[];
   label: string;
   note?: string;
+  variant?: "strip" | "showcase";
 };
 
 const MIN_SCALE = 1;
+
+const sized = (src: string, dir: "thumbs" | "preview") =>
+  src.replace(/\/([^/]+)\.(png|jpe?g)$/i, `/${dir}/$1.jpg`);
 const MAX_SCALE = 4;
 
-export function ProjectGallery({ images, label, note }: Props) {
+export function ProjectGallery({ images, label, note, variant = "strip" }: Props) {
   const [openAt, setOpenAt] = useState<number | null>(null);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -328,21 +332,43 @@ export function ProjectGallery({ images, label, note }: Props) {
         )
       : null;
 
+  const open = (index: number) => {
+    resetView();
+    setOpenAt(index);
+  };
+  const showcase = variant === "showcase";
+  const thumbs = showcase ? images.slice(1) : images;
+  const shift = showcase ? 1 : 0;
+
   return (
     <>
+      {showcase ? (
+        <button
+          type="button"
+          className={styles.frame}
+          onClick={() => open(0)}
+          aria-label={`${label} 1`}
+        >
+          <span className={styles.frameBar} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={styles.screen}>
+            <img src={sized(images[0], "preview")} alt="" loading="lazy" decoding="async" />
+          </span>
+        </button>
+      ) : null}
       <ul className={styles.strip} aria-label={label}>
-        {images.map((src, index) => (
+        {thumbs.map((src, i) => (
           <li key={src}>
             <button
               type="button"
               className={styles.thumb}
-              onClick={() => {
-                resetView();
-                setOpenAt(index);
-              }}
-              aria-label={`${label} ${index + 1}`}
+              onClick={() => open(i + shift)}
+              aria-label={`${label} ${i + shift + 1}`}
             >
-              <img src={src} alt="" loading="lazy" decoding="async" />
+              <img src={sized(src, "thumbs")} alt="" loading="lazy" decoding="async" />
             </button>
           </li>
         ))}

@@ -39,3 +39,7 @@
   letter-spacing: 0.01em;
   color: color-mix(in srgb, var(--ink) 72%, var(--muted));
 }
+
+.others {
+  margin-top: 2rem;
+}
