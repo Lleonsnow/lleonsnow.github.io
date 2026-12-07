@@ -112,7 +112,7 @@ const copy = {
         period: "май – авг 2026",
         place: "Nodefy",
         role: "Fullstack",
-        text: "Node-платформа AI-генерации. Мои около 470 из 510 коммитов: DAG-раннер на BullMQ, биллинг, auth, статусы через SSE, серверы под стейджинг и прод.",
+        text: "Node-платформа AI-генерации. Около 95% коммитов мои: DAG-раннер на BullMQ, биллинг, auth, статусы через SSE, серверы под стейджинг и прод.",
       },
       {
         period: "фев – сен 2026",
@@ -272,7 +272,7 @@ const copy = {
           { value: 30, prefix: "≈", label: "идемпотентных ETL-скриптов при переезде" },
           { value: 5, label: "внешних сервисов: МойСклад, ЮKassa, Долями, ОФД, Teyca" },
           { value: 5, label: "повторов после оплаты с экспоненциальной задержкой" },
-          { value: 470, prefix: "≈", label: "коммитов, серверы и релизы тоже мои" },
+          { value: 480, prefix: "≈", label: "коммитов, серверы и релизы тоже мои" },
         ],
         points: [
           { title: "Переезд с WooCommerce", text: "Батчи по ID, upsert по legacy id и сверка заказов. Пароли клиентов переехали без сброса, партнёрская программа осталась." },
@@ -282,7 +282,7 @@ const copy = {
         ],
         stack: "NestJS · Next.js · Prisma · PostgreSQL · МойСклад · ЮKassa · Docker",
         description:
-          "Перенёс магазин с WordPress/WooCommerce на NestJS + Next.js: около 30 идемпотентных ETL-скриптов, пароли клиентов переехали без сброса. Подключил МойСклад, ЮKassa, Долями, ОФД и лояльность, после оплаты работают повторы с экспоненциальной задержкой. Около 470 коммитов, серверы и релизы тоже мои.",
+          "Перенёс магазин с WordPress/WooCommerce на NestJS + Next.js: около 30 идемпотентных ETL-скриптов, пароли клиентов переехали без сброса. Подключил МойСклад, ЮKassa, Долями, ОФД и лояльность, после оплаты работают повторы с экспоненциальной задержкой. Около 480 коммитов, серверы и релизы тоже мои.",
         url: "https://laque-shop.ru",
         screens: [
           {
@@ -361,7 +361,7 @@ const copy = {
         name: "nodefy.pro",
         blurb: "Node-платформа AI-генерации",
         metrics: [
-          { value: 470, label: "коммитов из 510 в монорепо мои" },
+          { value: 95, prefix: "≈", suffix: "%", label: "коммитов в монорепо мои" },
           { value: 2, label: "сервера, staging и prod, поднимал сам" },
         ],
         points: [
@@ -373,7 +373,7 @@ const copy = {
         note: "Скриншоты сняты с моей локальной сборки на тестовых данных. Названия части проектов и сгенерированные фото на графе скрыты.",
         stack: "NestJS · Prisma · BullMQ · Redis · React Flow · SSE · Docker",
         description:
-          "Пользователь собирает workflow генерации картинок, видео и аудио из нод. Мои около 470 из 510 коммитов: DAG-раннер на BullMQ с кэшем по отпечатку входа, биллинг с HMAC-вебхуками и reconcile, auth с ротацией refresh-токенов, статусы запусков через SSE.",
+          "Пользователь собирает workflow генерации картинок, видео и аудио из нод. Около 95% коммитов мои: DAG-раннер на BullMQ с кэшем по отпечатку входа, биллинг с HMAC-вебхуками и reconcile, auth с ротацией refresh-токенов, статусы запусков через SSE.",
         url: "https://nodefy.pro",
         screens: [
           {
@@ -504,7 +504,7 @@ const copy = {
           },
           {
             label: "Месторождения",
-            desktop: ["/media/projects/granit/deposits.png", "/media/projects/granit/deposit.png"],
+            desktop: ["/media/projects/granit/deposits.jpg", "/media/projects/granit/deposit.jpg"],
           },
           {
             label: "Заказ и партнёрам",
@@ -850,7 +850,7 @@ const copy = {
         period: "May – Aug 2026",
         place: "Nodefy",
         role: "Full-stack",
-        text: "Node-based AI generation platform. About 470 of 510 commits are mine: a BullMQ DAG runner, billing, auth, SSE run statuses, staging and production servers.",
+        text: "Node-based AI generation platform. About 95% of the commits are mine: a BullMQ DAG runner, billing, auth, SSE run statuses, staging and production servers.",
       },
       {
         period: "Feb – Sep 2026",
@@ -1009,7 +1009,7 @@ const copy = {
           { value: 30, prefix: "≈", label: "idempotent ETL scripts for the migration" },
           { value: 5, label: "external services: MoySklad, YooKassa, Dolyami, OFD, Teyca" },
           { value: 5, label: "post-payment retries with exponential backoff" },
-          { value: 470, prefix: "≈", label: "commits, servers and releases included" },
+          { value: 480, prefix: "≈", label: "commits, servers and releases included" },
         ],
         points: [
           { title: "Off WooCommerce", text: "Batches by ID, upsert by legacy id, order reconciliation. Customer passwords moved without a reset, the affiliate program survived." },
@@ -1019,7 +1019,7 @@ const copy = {
         ],
         stack: "NestJS · Next.js · Prisma · PostgreSQL · MoySklad · YooKassa · Docker",
         description:
-          "Moved the store from WordPress/WooCommerce to NestJS + Next.js: about 30 idempotent ETL scripts, and customer passwords carried over without a reset. Connected MoySklad, YooKassa, BNPL, fiscal receipts and loyalty, with post-payment retries on exponential backoff. About 470 commits, servers and releases included.",
+          "Moved the store from WordPress/WooCommerce to NestJS + Next.js: about 30 idempotent ETL scripts, and customer passwords carried over without a reset. Connected MoySklad, YooKassa, BNPL, fiscal receipts and loyalty, with post-payment retries on exponential backoff. About 480 commits, servers and releases included.",
         url: "https://laque-shop.ru",
         screens: [
           {
@@ -1098,7 +1098,7 @@ const copy = {
         name: "nodefy.pro",
         blurb: "Node-based AI generation platform",
         metrics: [
-          { value: 470, label: "of 510 commits in the monorepo are mine" },
+          { value: 95, prefix: "≈", suffix: "%", label: "of the monorepo commits are mine" },
           { value: 2, label: "servers, staging and prod, set up myself" },
         ],
         points: [
@@ -1110,7 +1110,7 @@ const copy = {
         note: "Screenshots come from my local build on test data. Some project names and the generated photos on the graph are hidden.",
         stack: "NestJS · Prisma · BullMQ · Redis · React Flow · SSE · Docker",
         description:
-          "Users build image, video and audio generation workflows out of nodes. About 470 of 510 commits are mine: a BullMQ DAG runner with input-fingerprint caching, billing with HMAC webhooks and reconciliation, auth with refresh token rotation, run statuses over SSE.",
+          "Users build image, video and audio generation workflows out of nodes. About 95% of the commits are mine: a BullMQ DAG runner with input-fingerprint caching, billing with HMAC webhooks and reconciliation, auth with refresh token rotation, run statuses over SSE.",
         url: "https://nodefy.pro",
         screens: [
           {
@@ -1241,7 +1241,7 @@ const copy = {
           },
           {
             label: "Deposits",
-            desktop: ["/media/projects/granit/deposits.png", "/media/projects/granit/deposit.png"],
+            desktop: ["/media/projects/granit/deposits.jpg", "/media/projects/granit/deposit.jpg"],
           },
           {
             label: "Order and partners",
