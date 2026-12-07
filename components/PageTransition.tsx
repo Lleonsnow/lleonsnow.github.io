@@ -12,7 +12,11 @@ export function PageTransition({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (pathname === pathRef.current) return;
     pathRef.current = pathname;
-    window.scrollTo(0, 0);
+    const target = window.location.hash
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
     setTick((n) => n + 1);
   }, [pathname]);
 

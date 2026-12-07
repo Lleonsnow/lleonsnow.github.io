@@ -51,7 +51,7 @@ export function AiCases({
       {items.map((item) => {
         const lead = item.lead ?? item.description;
         return (
-          <article key={item.id ?? item.name} className={styles.case}>
+          <article key={item.id ?? item.name} id={item.id} className={styles.case}>
             <div className={styles.inner}>
               <div
                 className={
@@ -160,7 +160,7 @@ export function AiCases({
 
               {compact && moreHref ? (
                 <p className={styles.more}>
-                  <Link href={moreHref}>{site.ui.caseMore} →</Link>
+                  <Link href={item.id ? `${moreHref}#${item.id}` : moreHref}>{site.ui.caseMore} →</Link>
                 </p>
               ) : null}
             </div>

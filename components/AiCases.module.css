@@ -12,6 +12,7 @@
 
 .case {
   position: relative;
+  scroll-margin-top: 6rem;
 }
 
 .case::before {
