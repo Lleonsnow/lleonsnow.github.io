@@ -1,49 +1,86 @@
 @property --case-angle {
-  syntax: "<angle>";
+  syntax: "<percentage>";
   inherits: false;
-  initial-value: 0deg;
+  initial-value: -20%;
 }
 
 .cases {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .case {
   position: relative;
-  padding: 1px;
-  border-radius: 1.25rem;
-  background-color: color-mix(in srgb, var(--highlight) 80%, transparent);
-  background-image: conic-gradient(
-    from var(--case-angle),
-    transparent 0 62%,
-    color-mix(in srgb, var(--accent) 75%, transparent) 76%,
-    transparent 90%
-  );
-  animation: caseSpin 9s linear infinite;
 }
 
-.case:nth-child(2n) {
-  animation-delay: -4.5s;
+.case::before {
+  content: "";
+  position: absolute;
+  inset: -1.25rem -1.5rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 100% 0%, rgba(76, 210, 120, 0.06), transparent 70%),
+    color-mix(in srgb, #041c19 85%, transparent);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+    linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+    linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  mask-composite: intersect;
 }
 
-.case:nth-child(3n) {
-  animation-delay: -2.2s;
+.case::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 1px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        to bottom,
+        transparent,
+        var(--accent) 45%,
+        color-mix(in srgb, var(--accent) 60%, #fff) 50%,
+        var(--accent) 55%,
+        transparent
+      )
+      0 var(--case-angle) / 100% 22% no-repeat,
+    linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--highlight) 90%, var(--muted)) 12%,
+      color-mix(in srgb, var(--highlight) 90%, var(--muted)) 88%,
+      transparent
+    );
+  animation: caseSpin 11s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.case:nth-child(2n)::after {
+  animation-delay: -5.5s;
+}
+
+.case:nth-child(3n)::after {
+  animation-delay: -3s;
 }
 
 @keyframes caseSpin {
-  to {
-    --case-angle: 360deg;
+  0% {
+    --case-angle: -30%;
+  }
+  55%,
+  100% {
+    --case-angle: 130%;
   }
 }
 
 .inner {
-  border-radius: calc(1.25rem - 1px);
-  padding: clamp(1.25rem, 3.5vw, 2.25rem);
-  background:
-    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(76, 210, 120, 0.07), transparent 60%),
-    #041c19;
+  position: relative;
+  padding: clamp(0.5rem, 2vw, 1rem) 0 clamp(0.5rem, 2vw, 1rem) clamp(1.25rem, 3.5vw, 2.5rem);
 }
 
 .grid {
@@ -401,10 +438,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case,
+  .case::after,
   .node,
   .packet,
   .caret {
     animation: none;
   }
+}
+
+.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.solo .copy {
+  max-width: 46rem;
+}
+
+.stage {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
 }

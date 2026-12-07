@@ -81,21 +81,33 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
+  grid-auto-flow: dense;
+  gap: 1.75rem 1.5rem;
 }
 
 .grid .item,
 .grid .item:last-child {
-  padding: 1.15rem 1.25rem 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--highlight) 80%, transparent);
-  border-radius: 0.9rem;
-  background: color-mix(in srgb, #041c19 70%, transparent);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  border: 0;
+}
+
+.grid .item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+}
+
+.grid .item {
+  --rule: color-mix(in srgb, var(--highlight) 90%, var(--muted));
 }
 
 .grid .item:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  transform: translateY(-2px);
+  --rule: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .grid .desc {
@@ -103,12 +115,10 @@
   color: color-mix(in srgb, var(--ink) 88%, var(--muted));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .grid .item {
-    transition: none;
-  }
+.grid .wide {
+  grid-column: 1 / -1;
+}
 
-  .grid .item:hover {
-    transform: none;
-  }
+.stage {
+  margin-top: 1rem;
 }

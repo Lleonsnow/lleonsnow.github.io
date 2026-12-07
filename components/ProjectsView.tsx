@@ -6,8 +6,8 @@ import styles from "@/app/projects/page.module.css";
 
 export function ProjectsView({ locale }: { locale: Locale }) {
   const site = getSite(locale);
-  const showcased = site.featured.filter((p) => "gallery" in p);
-  const others = site.featured.filter((p) => !("gallery" in p));
+  const showcased = site.featured.filter((p) => "screens" in p);
+  const others = site.featured.filter((p) => !("screens" in p));
 
   return (
     <div className="page shell">
@@ -35,7 +35,7 @@ export function ProjectsView({ locale }: { locale: Locale }) {
         <h2 id="more-projects" className={styles.titleMore}>
           {site.ui.more}
         </h2>
-        <ProjectList projects={site.more} compact grid showGallery />
+        <ProjectList projects={site.more} compact grid stageLabels={site.ui.stage} />
       </section>
     </div>
   );

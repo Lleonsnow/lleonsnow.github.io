@@ -53,7 +53,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </h2>
         <AiCases
           site={site}
-          items={site.featured.filter((p) => "gallery" in p).slice(0, 3)}
+          items={site.featured.filter((p) => "screens" in p).slice(0, 3)}
           compact
         />
         <p className={styles.moreLink}>

@@ -1,4 +1,6 @@
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { ProjectStage, type Screen } from "@/components/ProjectStage";
+import type { ComponentProps } from "react";
 import styles from "./ProjectList.module.css";
 
 type Project = {
@@ -8,6 +10,7 @@ type Project = {
   description?: string;
   url: string | null;
   gallery?: readonly string[];
+  screens?: readonly Screen[];
   mockupNote?: boolean;
 };
 
@@ -18,6 +21,7 @@ type Props = {
   showGallery?: boolean;
   galleryNote?: string;
   mockupNote?: string;
+  stageLabels?: ComponentProps<typeof ProjectStage>["labels"];
 };
 
 export function ProjectList({
@@ -27,6 +31,7 @@ export function ProjectList({
   showGallery,
   galleryNote,
   mockupNote,
+  stageLabels,
 }: Props) {
   return (
     <ul
@@ -35,7 +40,12 @@ export function ProjectList({
         .join(" ")}
     >
       {projects.map((project) => (
-        <li key={project.name} className={styles.item}>
+        <li
+          key={project.name}
+          className={[styles.item, stageLabels && project.screens?.length && styles.wide]
+            .filter(Boolean)
+            .join(" ")}
+        >
           <h3 className={styles.name}>
             {project.url ? (
               <a href={project.url} target="_blank" rel="noopener noreferrer">
@@ -59,6 +69,11 @@ export function ProjectList({
               label={`${project.name} screenshots`}
               note={galleryNote}
             />
+          ) : null}
+          {stageLabels && project.screens?.length ? (
+            <div className={styles.stage}>
+              <ProjectStage name={project.name} screens={project.screens} labels={stageLabels} />
+            </div>
           ) : null}
         </li>
       ))}
