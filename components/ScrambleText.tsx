@@ -37,8 +37,18 @@ export function ScrambleText({ text }: { text: string }) {
           if (i < settled || ch === " ") return ch;
           if (i < settled + WINDOW) {
             return (
-              <span key={i} style={{ color: "var(--accent)" }}>
-                {GLYPHS[(i * 7 + state.frame * 13) % GLYPHS.length]}
+              <span key={i} style={{ position: "relative" }}>
+                <span style={{ visibility: "hidden" }}>{ch}</span>
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    color: "var(--accent)",
+                  }}
+                >
+                  {GLYPHS[(i * 7 + state.frame * 13) % GLYPHS.length]}
+                </span>
               </span>
             );
           }
