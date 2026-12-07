@@ -16,6 +16,29 @@ type Props = {
   compact?: boolean;
 };
 
+function Shot({ src }: { src: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true);
+  }, []);
+
+  return (
+    <span className={loaded ? `${styles.shot} ${styles.loaded}` : styles.shot}>
+      <img
+        ref={ref}
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
+    </span>
+  );
+}
+
 export function ProjectStage({ name, screens, labels, compact }: Props) {
   const [tab, setTab] = useState(0);
   const [slide, setSlide] = useState(0);
@@ -134,7 +157,7 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
             </div>
             <div ref={windowRef} className={styles.window} tabIndex={0} aria-label={`${name}: ${screen.label}`}>
               {screen.desktop!.map((src) => (
-                <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+                <Shot key={src} src={src} />
               ))}
             </div>
           </div>
@@ -152,7 +175,7 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
               >
                 {slides.map((src) => (
                   <div key={src} className={styles.slide}>
-                    <img src={src} alt="" loading="lazy" decoding="async" />
+                    <Shot src={src} />
                   </div>
                 ))}
               </div>

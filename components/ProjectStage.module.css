@@ -158,13 +158,55 @@
   background: #020f0d;
 }
 
-.window img {
+.shot {
+  position: relative;
+  display: block;
+}
+
+.shot img {
   display: block;
   width: 100%;
   height: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
-.window img + img {
+.loaded img {
+  opacity: 1;
+}
+
+.shot:not(.loaded) {
+  min-height: var(--screen-h);
+}
+
+.shot:not(.loaded)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--screen-h) / 2 - 0.9rem);
+  left: calc(50% - 0.9rem);
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-top-color: var(--accent);
+  animation: shotSpin 0.8s linear infinite;
+}
+
+.slide .shot:not(.loaded) {
+  min-height: 100%;
+}
+
+.slide .shot:not(.loaded)::after {
+  top: calc(50% - 0.9rem);
+}
+
+@keyframes shotSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.shot + .shot {
   border-top: 0.75rem solid #020f0d;
 }
 
@@ -215,12 +257,6 @@
 
 .slide::-webkit-scrollbar {
   display: none;
-}
-
-.slide img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .pager {
@@ -302,5 +338,9 @@
 @media (prefers-reduced-motion: reduce) {
   .track {
     scroll-behavior: auto;
+  }
+
+  .shot:not(.loaded)::after {
+    animation-duration: 2.4s;
   }
 }
