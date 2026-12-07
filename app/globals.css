@@ -66,6 +66,19 @@ body::before {
     radial-gradient(ellipse 50% 40% at 10% 80%, rgba(26, 107, 90, 0.18), transparent 50%);
 }
 
+html.spotlight body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    32rem circle at var(--mx) var(--my),
+    rgba(76, 210, 120, 0.075),
+    transparent 60%
+  );
+}
+
 body.theme-contact {
   overflow-y: hidden;
 }
@@ -139,6 +152,18 @@ p {
   margin: 0 0 2rem;
   color: var(--muted);
   font-size: 1.1rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 html.gallery-open,

@@ -7,6 +7,7 @@ import { CustomScrollbar } from "@/components/CustomScrollbar";
 import { LocaleHtml } from "@/components/LocaleHtml";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollTop } from "@/components/ScrollTop";
+import { Spotlight } from "@/components/Spotlight";
 import { getSite } from "@/content/site";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
     <html lang="ru" className={`${syne.variable} ${ibm.variable}`}>
       <body>
         <CustomScrollbar />
+        <Spotlight />
         <LocaleHtml />
         <ContactTheme />
         <Header />
