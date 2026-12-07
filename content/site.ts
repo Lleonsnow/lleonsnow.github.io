@@ -3,20 +3,22 @@ import { localizedPath } from "@/lib/i18n";
 
 const stack = [
   "TypeScript",
-  "Next.js",
   "NestJS",
+  "Next.js",
   "React",
   "Prisma",
   "PostgreSQL",
-  "Docker",
   "Redis",
+  "BullMQ",
+  "Docker",
+  "Nginx",
   "Python",
-  "Django",
   "FastAPI",
   "Laravel",
   "Vue",
-  "Angular",
-  "Nginx",
+  "Playwright",
+  "LLM / RAG",
+  "llama.cpp",
   "Figma",
 ] as const;
 
@@ -36,11 +38,11 @@ const shared = {
 
 const copy = {
   ru: {
-    role: "Backend · Full-stack",
-    tagline: "API · интеграции · Telegram-продукты · Docker-платформы",
-    headline: "Делаю рабочие продукты от идеи до релиза.",
-    bio: "Backend-first разработчик: от идеи и архитектуры до кода, Docker и релиза — не только тикеты.",
-    openTo: "Открыт к ролям backend / full-stack",
+    role: "Backend · Full-stack · AI-автоматизация",
+    tagline: "Платежи · очереди · интеграции · LLM-конвейеры",
+    headline: "Делаю рабочие продукты и автоматизирую рутину.",
+    bio: "Fullstack-разработчик с уклоном в backend, 5 лет в разработке. Последние проекты: магазин LAQUE на NestJS + Next.js и AI-платформа Nodefy с очередями генераций и биллингом. В свободное время собираю свои AI-инструменты: бота откликов на локальной LLM и конвейер для AI-мультсериала.",
+    openTo: "Открыт к ролям backend / full-stack, удалённо",
     githubLabel: "GitHub",
     telegramLabel: "Telegram",
     nav: [
@@ -58,13 +60,20 @@ const copy = {
       about: "О себе",
       projects: "Проекты",
       projectsLead:
-        "Ключевые продуктовые работы: e-commerce, бэкенды и платформы.",
+        "Коммерческие проекты, свои AI-продукты и публичный код.",
       featuredShort: "Избранное",
       more: "Ещё",
-      smaller: "Мелкие / старые",
+      cases: "Свои AI-продукты",
+      casesLead:
+        "Сделал для себя и пользуюсь сам. Код закрыт, поэтому показываю, как всё устроено.",
+      caseMore: "Как это устроено",
+      caseReplay: "Повторить",
+      caseLog: "пример прогона",
+      experience: "Опыт",
+      strengthsTitle: "Сильные стороны",
       ctaGithub: "GitHub",
       ctaContact: "Контакты",
-      techLine: "Python · Node/Nest · Laravel · TypeScript · Docker",
+      techLine: "TypeScript · NestJS · Python · Laravel · Docker · LLM",
       keyCta: "Написать в Telegram",
       galleryNote:
         "Предпросмотр носит ознакомительный характер: макеты и UI без коммерческих, персональных и иных конфиденциальных данных.",
@@ -73,37 +82,192 @@ const copy = {
     },
     strengths: [
       {
-        title: "E-commerce и каталоги",
-        text: "Магазины, корзины, заказы, промо, админка, платежные сценарии",
+        title: "AI в продакшене",
+        text: "LLM, RAG, OCR и агенты там, где они экономят часы: обработка счетов, бот откликов, голосовой ассистент, видеоконвейер",
       },
       {
-        title: "Сначала бэкенд",
-        text: "REST API, доменные модели, auth, интеграции, фоновые задачи",
+        title: "Платежи и деньги",
+        text: "ЮKassa, Giberno Pay, Долями, ОФД. Вебхуки с проверкой подписи, идемпотентность, reconcile, атомарное списание",
       },
       {
-        title: "Полный цикл продукта",
-        text: "Идея → архитектура → код → Docker → релиз → правки",
+        title: "Очереди и фоновые задачи",
+        text: "BullMQ, DAG-раннер, ретраи с экспоненциальной задержкой, восстановление зависших запусков",
       },
       {
-        title: "Мультисервисные схемы",
-        text: "Бот + API + webapp + админка на одной модели данных",
+        title: "E-commerce и интеграции",
+        text: "Каталоги, заказы, МойСклад, Bitrix24, перенос с WordPress без сброса паролей клиентов",
       },
       {
-        title: "Продакшен-привычки",
-        text: "Миграции, идемпотентность, ревью, тесты, базовая наблюдаемость",
+        title: "Один на весь цикл",
+        text: "На трёх проектах был единственным разработчиком: архитектура, код, серверы под стейджинг и прод, тесты, релизы",
       },
       {
         title: "Ширина стека",
-        text: "Python (Django / FastAPI), Node (NestJS), PHP (Laravel), TypeScript-фронт",
+        text: "TypeScript (NestJS, Next.js), PHP (Laravel, Filament), Python (FastAPI, aiogram); React, Vue, Angular",
+      },
+    ],
+    experience: [
+      {
+        period: "май – авг 2026",
+        place: "Nodefy",
+        role: "Fullstack",
+        text: "Node-платформа AI-генерации. Мои около 470 из 510 коммитов: DAG-раннер на BullMQ, биллинг, auth, статусы через SSE, серверы под стейджинг и прод.",
+      },
+      {
+        period: "фев – сен 2026",
+        place: "Digital-агентство",
+        role: "Fullstack",
+        text: "LAQUE Shop: перенос с WordPress на NestJS + Next.js, МойСклад, ЮKassa, Долями, ОФД. Creon: React + GSAP, Express, заявки в Bitrix24.",
+      },
+      {
+        period: "май 2025 – фев 2026",
+        place: "Уральская Горная Компания",
+        role: "Backend / Fullstack",
+        text: "Около 40 сайтов на поддержке. Новый сайт компании UGK Granite с нуля: Laravel API + Filament, Nuxt 3, свой репозиторий деплоя.",
+      },
+      {
+        period: "янв – мар 2025",
+        place: "Фриланс",
+        role: "Backend",
+        text: "Обработка счетов с AI: PDF → OCR → LLM → сверка с заказами на закупку → задача в CRM. Fastify + Prisma, eval на 22 кейсах.",
+      },
+      {
+        period: "июл 2023 – дек 2024",
+        place: "Свои проекты",
+        role: "Fullstack",
+        text: "Pchelka-CRM на NestJS + BullMQ, Telegram-магазин Pchelka, бот онлайн-записи к мастерам.",
+      },
+      {
+        period: "янв – июн 2023",
+        place: "Kub8",
+        role: "Fullstack",
+        text: "Laravel + Vue. Единственный разработчик: серверы, релизы и тесты на мне.",
+      },
+      {
+        period: "май – дек 2022",
+        place: "Minority Rights Group",
+        role: "Fullstack",
+        text: "Talk to Loop: Angular, Node.js, голосовые сценарии через Twilio, пайплайны на AWS.",
+      },
+      {
+        period: "авг 2021 – апр 2022",
+        place: "Webdiller",
+        role: "Frontend",
+        text: "Каталог, фильтры и формы заявок на PHP-сайте без остановки продаж.",
+      },
+    ],
+    cases: [
+      {
+        id: "bot",
+        kicker: "Свой проект · 2026",
+        name: "Бот откликов",
+        blurb:
+          "Ищет вакансии на четырёх площадках, пишет письмо под каждую и ведёт переписку с работодателями.",
+        lead: "Написал его для собственного поиска работы. Бот читает вакансию целиком, сверяет её с моим опытом и пишет письмо только из того, что я делал на самом деле. Модель локальная, поэтому тексты вакансий и мои данные никуда не уходят.",
+        metrics: [
+          { value: 4, label: "площадки: hh.ru, Хабр Карьера, Wellfound, Telegram" },
+          { value: 6, label: "типов сообщений различает в чатах" },
+          { value: 10, prefix: "~", label: "тыс. строк TypeScript" },
+          { value: 85, label: "тестов на Vitest" },
+        ],
+        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
+        visual: "terminal",
+        lines: [
+          "$ npm run scan",
+          "hh.ru · Хабр Карьера · Wellfound · Telegram-каналы",
+          "найдено 47 новых вакансий",
+          "− hard rules: 19 не подошли по стеку, формату, региону",
+          "LLM-оценка: из 28 подходят 11",
+          "резюме fullstack → письмо → линтер → ревизия",
+          "− факт-чек: 1 фраза без подтверждения, удалена",
+          "анкета: 6 полей, стаж посчитан кодом",
+          "✓ отправлено 11 · отчёт sent-2026-12-07.md",
+          "observer: приглашение на созвон → передал Леону",
+        ],
+        points: [
+          {
+            title: "Факт-чек письма",
+            text: "Модель помечает фразы, которые не подтверждаются моим профилем, а код их вырезает. Список того, что мне нельзя приписывать, лежит в конфиге и попадает в каждый промпт.",
+          },
+          {
+            title: "Линтер стиля и ревизии",
+            text: "Шаблонные фразы, длина, привязка к тексту вакансии. Новая версия письма принимается, только если она лучше старой.",
+          },
+          {
+            title: "Защита от prompt injection",
+            text: "В вакансиях встречаются инструкции для нейросетей и кодовые слова. Промпт и код отделяют данные от команд.",
+          },
+          {
+            title: "Переписка с работодателями",
+            text: "Классификатор отличает вопрос, тестовое, приглашение, отказ и оффер. Тестовые и приглашения бот передаёт мне, на типовые вопросы отвечает сам и перед отправкой перечитывает чат.",
+          },
+          {
+            title: "LLM на 8 ГБ видеопамяти",
+            text: "Gemma 4 26B MoE в 4-битном кванте через llama.cpp, контекст 32k. Часть экспертов модели работает на CPU, чтобы влез длинный промпт с профилем.",
+          },
+          {
+            title: "Без дублей и без сюрпризов",
+            text: "Если интерфейс hh падает после клика, бот сначала проверяет, не ушёл ли отклик. По умолчанию всё запускается в dry-run, каждый отправленный отклик попадает в отчёт.",
+          },
+        ],
+        note: "Репозиторий закрыт: в нём личные данные и настройки аккаунтов.",
+      },
+      {
+        id: "factory",
+        kicker: "Свой проект · 2026",
+        name: "Контент-фабрика",
+        blurb:
+          "AI-мультсериал от сценария до публикации на шести площадках.",
+        lead: "Собрал конвейер, который превращает сценарий в готовую серию: кадры, видео сцен, озвучка, монтаж, субтитры. В основе своя сборка node-редактора генеративных графов, ноды монтажа и замены реплик я дописал сам. Готовые серии публикую и веду каналы на YouTube, Instagram, Telegram, VK, VK Видео и Rutube.",
+        metrics: [
+          { value: 6, label: "сериалов в работе" },
+          { value: 150, prefix: "~", label: "сцен в 30 сценариях" },
+          { value: 25, prefix: "~", label: "готовых серий" },
+          { value: 14.5, prefix: "$", decimals: 1, label: "себестоимость серии" },
+        ],
+        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
+        visual: "graph",
+        lines: [
+          "Сценарий|сцены, реплики, промпты",
+          "Кадры|Nano Banana · Flux",
+          "Видео сцен|Seedance 480p → 720p",
+          "Голос|ElevenLabs · Qwen3-TTS",
+          "Монтаж|своя нода на ffmpeg",
+          "Субтитры|demucs + faster-whisper",
+          "6 площадок|YouTube · Telegram · VK · …",
+        ],
+        points: [
+          {
+            title: "Свои ноды",
+            text: "«Монтаж» склеивает до 16 клипов и дорожек с переходами и выравниванием громкости, в 9:16 и 16:9. «Замена реплики» переозвучивает одну фразу локальным TTS без перегенерации сцены.",
+          },
+          {
+            title: "Экономика серии",
+            text: "Черновик в 480p, финал в 720p, около $14,5 за серию. Стоимость генерации считается до запуска, по длительности клипа.",
+          },
+          {
+            title: "Автосубтитры",
+            text: "demucs отделяет голос от музыки, faster-whisper расшифровывает. YouTube получает .srt, остальные площадки получают видео с вшитыми субтитрами.",
+          },
+          {
+            title: "Ведение каналов",
+            text: "Под каждую площадку свои описания, лимиты и теги. В Telegram рубрики по дням и полуавтоматический постинг: бот готовит пост, я подтверждаю кнопкой.",
+          },
+          {
+            title: "Посевы у блогеров",
+            text: "Отбираю нано- и микроканалы по вовлечённости, а не по числу подписчиков. Отдельный промокод на каждый канал и трекер переговоров от первого письма до регистраций и оплат.",
+          },
+        ],
+        note: "Платформа и сценарии в закрытом репозитории.",
       },
     ],
     featured: [
       {
         name: "LAQUE Shop",
         blurb: "Продакшен-магазин косметики",
-        stack: "Next.js · NestJS · Prisma · PostgreSQL · Docker · Figma",
+        stack: "NestJS · Next.js · Prisma · PostgreSQL · МойСклад · ЮKassa · Docker",
         description:
-          "Каталог, заказы, купоны, оплаты и админка на VPS — миграция с legacy WordPress/MySQL. UI проработан в Figma до релиза.",
+          "Перенёс магазин с WordPress/WooCommerce на NestJS + Next.js: около 30 идемпотентных ETL-скриптов, пароли клиентов переехали без сброса. Подключил МойСклад, ЮKassa, Долями, ОФД и лояльность, после оплаты работают повторы с экспоненциальной задержкой. Около 470 коммитов, серверы и релизы тоже мои.",
         url: "https://laque-shop.ru",
         gallery: [
           "/media/projects/laque/desktop.png",
@@ -112,64 +276,21 @@ const copy = {
         ],
       },
       {
-        name: "Купонатор",
-        blurb: "Платформа купонов / промо",
-        stack: "Next.js monorepo · PostgreSQL · Docker · Nginx · Figma",
-        description:
-          "Мерчанты, промо-флоу, QR-купоны, auth и production-oriented compose.",
-        url: "https://www.kuponator.pro",
-        mockupNote: true,
-      },
-      {
-        name: "Creon",
-        blurb: "Сайт маркетингового агентства",
-        stack: "React · Express · Strapi · PostgreSQL · Docker · Figma",
-        description:
-          "Корпоративный сайт с CMS, кейсами, формами и бэкендом под продакшен.",
-        url: "https://creon-cg.com",
-        mockupNote: true,
-      },
-      {
         name: "nodefy.pro",
-        blurb: "Визуальная node-платформа",
-        stack: "React / Vite · NestJS · Prisma · Redis · XYFlow · Docker · Figma",
+        blurb: "Node-платформа AI-генерации",
+        stack: "NestJS · Prisma · BullMQ · Redis · React Flow · SSE · Docker",
         description:
-          "Node-based продукт: редактор workflow, очереди, API и web в одном монорепо.",
+          "Пользователь собирает workflow генерации картинок, видео и аудио из нод. Мои около 470 из 510 коммитов: DAG-раннер на BullMQ с кэшем по отпечатку входа, биллинг с HMAC-вебхуками и reconcile, auth с ротацией refresh-токенов, статусы запусков через SSE.",
         url: "https://nodefy.pro",
         mockupNote: true,
       },
       {
-        name: "Talk to Loop (MRG)",
-        blurb: "Гуманитарная feedback-платформа",
-        stack: "Angular · Node.js · Twilio · WhatsApp · AWS · Figma",
+        name: "UGK Granite",
+        blurb: "Новый сайт Уральской Горной Компании",
+        stack: "Laravel 10 · Filament 3 · Nuxt 3 · MySQL · Docker · Nginx · Figma",
         description:
-          "Работа над Loop для Minority Rights Group: Angular-фронт и Node.js API; голосовые сценарии через Twilio; настройка WhatsApp-бота; корректировка AWS-пайплайнов. Платформа для анонимного мультиязычного фидбека (voice/SMS/WhatsApp и др.) с модерацией, переводами и referral-флоу для aid-организаций.",
-        url: "https://minorityrights.org/talk-to-loop/",
-        mockupNote: true,
-      },
-      {
-        name: "Академия КУБ8",
-        blurb: "Персонализированные курсы академии",
-        stack: "Laravel · Vue",
-        description:
-          "Разработка персонализированных курсов для учеников Академии КУБ8 на Laravel + Vue: индивидуальные траектории обучения, прогресс по программе «Ключ», связка с пакетами Мастер/Эксперт и сопровождением кураторов.",
-        url: "https://kub-8.com/academy/",
-      },
-      {
-        name: "Pchelka",
-        blurb: "Telegram-магазин",
-        stack: "Aiogram 3 · Django / DRF · Next.js Mini App · PostgreSQL · Docker",
-        description:
-          "Полный commerce-цикл в Telegram: каталог, корзина, заказы, FAQ, бот + WebApp на одном PostgreSQL.",
-        url: "https://github.com/Lleonsnow/Pchelka",
-      },
-      {
-        name: "GranitShop",
-        blurb: "Магазин камня / гранита — Figma + код, без релиза",
-        stack: "Figma · Laravel · Vue · Docker",
-        description:
-          "Полный UI в Figma (responsive, каталог, месторождения, карточка, заказ) и реализация на Laravel + Vue. В публичный релиз не вышел.",
-        url: "https://github.com/Lleonsnow/GranitShop",
+          "Сделал с нуля, когда работал в УГК: каталог продукции из гранита, месторождения, проекты, статьи, регионы и мультиязычность. Проект разделён на три репозитория: frontend на Nuxt 3 с SSR и sitemap, backend на Laravel API с админкой на Filament (роли, журнал действий, медиатека, health-checks) и deploy с Docker Compose для dev и prod, Nginx с блокировкой ботов и автодеплоем. Около 1000 коммитов, UI сначала в Figma.",
+        url: null,
         gallery: [
           "/media/projects/granit/figma-home.png",
           "/media/projects/granit/figma-catalog.png",
@@ -183,48 +304,91 @@ const copy = {
         ],
       },
       {
+        name: "Creon",
+        blurb: "Сайт маркетингового агентства",
+        stack: "React · GSAP · Express · Strapi · Bitrix24 · Docker",
+        description:
+          "Переписал скролл главной на ScrollTrigger + Lenis, кейсы тянутся из Strapi. На бэкенде Express: zod-валидация, rate limit, заявки с файлами уходят в Bitrix24 и на почту.",
+        url: "https://creon-cg.com",
+        mockupNote: true,
+      },
+      {
+        name: "Купонатор",
+        blurb: "Купоны и сертификаты",
+        stack: "Next.js · Prisma · PostgreSQL · Docker · Nginx",
+        description:
+          "Роли user / merchant / admin, JWT в HttpOnly cookie, rate limit, санитизация HTML, проверка загрузок по magic bytes, импорт XML-фида промокодов Admitad.",
+        url: "https://www.kuponator.pro",
+        mockupNote: true,
+      },
+      {
+        name: "Голосовой ассистент для созвонов",
+        blurb: "Подсказки по базе знаний в реальном времени, без облака",
+        stack: "Python · ONNX · RAG · llama.cpp · SSE",
+        description:
+          "Слушает разговор и подсказывает специалисту ответ. Распознавание GigaAM (ONNX), гибридный поиск по 600+ разделам базы знаний, Qwen 9B локально через llama.cpp, окно подсказок через SSE. Качество проверяю переигровкой журналов сессий.",
+        url: null,
+      },
+      {
+        name: "Talk to Loop (MRG)",
+        blurb: "Гуманитарная feedback-платформа",
+        stack: "Angular · Node.js · Twilio · WhatsApp · AWS",
+        description:
+          "Платформа анонимного мультиязычного фидбека для Minority Rights Group. Делал голосовые сценарии через Twilio, WhatsApp-бота, правил пайплайны на AWS и фронт на Angular.",
+        url: "https://minorityrights.org/talk-to-loop/",
+        mockupNote: true,
+      },
+      {
+        name: "Академия КУБ8",
+        blurb: "Персонализированные курсы академии",
+        stack: "Laravel · Vue · MySQL",
+        description:
+          "Индивидуальные траектории обучения, прогресс по программе «Ключ», пакеты Мастер / Эксперт и сопровождение кураторов. Был единственным разработчиком.",
+        url: "https://kub-8.com/academy/",
+      },
+      {
+        name: "Pchelka",
+        blurb: "Telegram-магазин",
+        stack: "Aiogram 3 · Django / DRF · Next.js Mini App · PostgreSQL · Docker",
+        description:
+          "Каталог, корзина и заказы прямо в Telegram: бот и Mini App на общей PostgreSQL, проверка initData по HMAC, уведомления из Django через on_commit.",
+        url: "https://github.com/Lleonsnow/Pchelka",
+      },
+      {
         name: "banking-system",
         blurb: "Двойная запись / ledger",
         stack: "NestJS · TypeORM · React · PostgreSQL · Docker · JWT",
         description:
-          "Переводы, обмен USD/EUR и реальный ledger. API + дашборд, Swagger, юнит-тесты.",
+          "Переводы, обмен USD/EUR и честный ledger. API + дашборд, Swagger, юнит-тесты.",
         url: "https://github.com/Lleonsnow/banking-system",
       },
       {
-        name: "file-exchange-task",
-        blurb: "Файловый pipeline-бэкенд",
-        stack: "FastAPI · Celery · Redis · PostgreSQL · Next.js · Docker",
-        description:
-          "Слоёный API (api → services → repositories), один Celery-пайплайн, алерты, pytest/mypy/ruff.",
-        url: "https://github.com/Lleonsnow/file-exchange-task",
-      },
-      {
         name: "TraceDock",
-        blurb: "Observability-платформа",
-        stack: "TypeScript · microservices · auth · ingest · alerts · UI",
+        blurb: "Observability-платформа, pet-проект",
+        stack: "NestJS · RabbitMQ · ClickHouse · TypeScript",
         description:
-          "Ingest, аналитика и алерты — от auth до операционного UI.",
-        url: "https://github.com/Lleonsnow/TraceDock",
+          "Микросервисы: приём событий в RabbitMQ с DLQ, батчевая запись в ClickHouse, алерты в Slack, Telegram и на почту.",
+        url: null,
       },
     ],
     more: [
       {
         name: "Pchelka-CRM",
-        blurb: "CRM-компаньон экосистемы магазина",
-        stack: "NestJS, TypeScript, Docker",
-        url: "https://github.com/Lleonsnow/Pchelka-CRM",
+        blurb: "CRM и клиентский портал веб-студии: RBAC, чаты на WebSocket, шифрование доступов AES-256-GCM",
+        stack: "NestJS, Prisma, BullMQ, Next.js",
+        url: null,
       },
       {
-        name: "girl",
-        blurb: "Личный сайт + CMS",
-        stack: "Nuxt 3, Django, PostgreSQL",
-        url: "https://github.com/Lleonsnow/girl",
+        name: "file-exchange-task",
+        blurb: "Файловый pipeline-бэкенд: api → services → repositories, pytest / mypy / ruff",
+        stack: "FastAPI, Celery, Redis, PostgreSQL",
+        url: "https://github.com/Lleonsnow/file-exchange-task",
       },
       {
-        name: "Trendsee",
-        blurb: "Контент-платформа с JWT auth",
-        stack: "FastAPI, Vue 3, Redis, PostgreSQL",
-        url: "https://github.com/Lleonsnow/Trendsee",
+        name: "credit-risk-summary",
+        blurb: "Риск-сводка кредитного портфеля: семантическая модель в YAML и дашборд",
+        stack: "PostgreSQL, YAML, Vega-Lite",
+        url: "https://github.com/Lleonsnow/credit-risk-summary",
       },
       {
         name: "table_task",
@@ -232,41 +396,26 @@ const copy = {
         stack: "Next.js, Express, Docker",
         url: "https://github.com/Lleonsnow/table_task",
       },
-    ],
-    smaller: [
       {
-        name: "Habit_bot",
-        blurb: "Telegram-бот привычек",
-        url: "https://github.com/Lleonsnow/Habit_bot.github.io",
+        name: "digital-business-card",
+        blurb: "GraphQL API визитки",
+        stack: "NestJS, Prisma, Docker",
+        url: "https://github.com/Lleonsnow/digital-business-card",
       },
       {
-        name: "beauty_bot",
-        blurb: "Telegram-бот для beauty / записи",
-        url: "https://github.com/Lleonsnow/beauty_bot",
-      },
-      {
-        name: "twitter_clone",
-        blurb: "API микроблогинга",
-        url: "https://github.com/Lleonsnow/twitter_clone",
-      },
-      {
-        name: "api_links",
-        blurb: "Сервис коротких ссылок",
-        url: "https://github.com/Lleonsnow/api_links",
-      },
-      {
-        name: "Sinchronizer_v.01",
-        blurb: "Синхронизация local ↔ Яндекс.Диск",
-        url: "https://github.com/Lleonsnow/Sinchronizer_v.01",
+        name: "girl",
+        blurb: "Личный сайт + CMS",
+        stack: "Nuxt 3, Django, PostgreSQL",
+        url: "https://github.com/Lleonsnow/girl",
       },
     ],
   },
   en: {
-    role: "Backend · Full-stack",
-    tagline: "APIs · integrations · Telegram products · Dockerized platforms",
-    headline: "I ship working products end-to-end.",
-    bio: "Backend-first developer who takes products from idea through architecture, code, Docker, and release — not just tickets.",
-    openTo: "Open to backend / full-stack roles",
+    role: "Backend · Full-stack · AI automation",
+    tagline: "Payments · queues · integrations · LLM pipelines",
+    headline: "I ship working products and automate the busywork.",
+    bio: "Backend-leaning full-stack developer with 5 years in development. Recent work: the LAQUE store on NestJS + Next.js and the Nodefy AI platform with generation queues and billing. On the side I build my own AI tools: a job application bot on a local LLM and a production line for an AI cartoon series.",
+    openTo: "Open to remote backend / full-stack roles",
     githubLabel: "GitHub",
     telegramLabel: "Telegram",
     nav: [
@@ -283,14 +432,20 @@ const copy = {
       contact: "Contact",
       about: "About",
       projects: "Projects",
-      projectsLead:
-        "Flagship product work across e-commerce, backends, and platforms.",
+      projectsLead: "Client work, my own AI products, and public code.",
       featuredShort: "Featured",
       more: "More",
-      smaller: "Smaller / older",
+      cases: "My own AI products",
+      casesLead:
+        "Built for myself, used by me. The code is private, so here is how it works.",
+      caseMore: "How it works",
+      caseReplay: "Replay",
+      caseLog: "sample run",
+      experience: "Experience",
+      strengthsTitle: "Strengths",
       ctaGithub: "GitHub",
       ctaContact: "Contact",
-      techLine: "Python · Node/Nest · Laravel · TypeScript · Docker",
+      techLine: "TypeScript · NestJS · Python · Laravel · Docker · LLM",
       keyCta: "Message on Telegram",
       galleryNote:
         "Preview is for reference only: UI mockups without commercial, personal, or other confidential data.",
@@ -299,37 +454,191 @@ const copy = {
     },
     strengths: [
       {
-        title: "E-commerce & catalogs",
-        text: "Shops, carts, orders, promo, admin, payments-ready flows",
+        title: "AI in production",
+        text: "LLMs, RAG, OCR and agents where they save hours: invoice processing, a job application bot, a voice assistant, a video pipeline",
       },
       {
-        title: "Backend first",
-        text: "REST APIs, domain models, auth, integrations, background jobs",
+        title: "Payments and money",
+        text: "YooKassa, Giberno Pay, BNPL, fiscal receipts. Signed webhooks, idempotency, reconciliation, atomic balance charges",
       },
       {
-        title: "Full product loop",
-        text: "Idea → architecture → code → Docker → release → fixes",
+        title: "Queues and background jobs",
+        text: "BullMQ, a DAG runner, retries with exponential backoff, recovery of stuck runs",
       },
       {
-        title: "Multi-service setups",
-        text: "Bot + API + webapp + admin on one data model",
+        title: "E-commerce and integrations",
+        text: "Catalogs, orders, MoySklad, Bitrix24, a WordPress migration that kept customer passwords",
       },
       {
-        title: "Production habits",
-        text: "Migrations, idempotency, reviews, tests, observability basics",
+        title: "Whole loop, solo",
+        text: "Sole developer on three projects: architecture, code, staging and production servers, tests, releases",
       },
       {
         title: "Stack range",
-        text: "Python (Django / FastAPI), Node (NestJS), PHP (Laravel), TypeScript frontends",
+        text: "TypeScript (NestJS, Next.js), PHP (Laravel, Filament), Python (FastAPI, aiogram); React, Vue, Angular",
+      },
+    ],
+    experience: [
+      {
+        period: "May – Aug 2026",
+        place: "Nodefy",
+        role: "Full-stack",
+        text: "Node-based AI generation platform. About 470 of 510 commits are mine: a BullMQ DAG runner, billing, auth, SSE run statuses, staging and production servers.",
+      },
+      {
+        period: "Feb – Sep 2026",
+        place: "Digital agency",
+        role: "Full-stack",
+        text: "LAQUE Shop: migration from WordPress to NestJS + Next.js, MoySklad, YooKassa, BNPL, fiscal receipts. Creon: React + GSAP, Express, Bitrix24 leads.",
+      },
+      {
+        period: "May 2025 – Feb 2026",
+        place: "Ural Mining Company",
+        role: "Backend / Full-stack",
+        text: "Maintained about 40 websites. Built the new UGK Granite company site from scratch: Laravel API + Filament, Nuxt 3, a dedicated deploy repository.",
+      },
+      {
+        period: "Jan – Mar 2025",
+        place: "Freelance",
+        role: "Backend",
+        text: "AI invoice processing: PDF → OCR → LLM → purchase order matching → CRM task. Fastify + Prisma, evaluated on 22 cases.",
+      },
+      {
+        period: "Jul 2023 – Dec 2024",
+        place: "Own projects",
+        role: "Full-stack",
+        text: "Pchelka-CRM on NestJS + BullMQ, the Pchelka Telegram shop, a booking bot for beauty masters.",
+      },
+      {
+        period: "Jan – Jun 2023",
+        place: "Kub8",
+        role: "Full-stack",
+        text: "Laravel + Vue. Sole developer: servers, releases and testing.",
+      },
+      {
+        period: "May – Dec 2022",
+        place: "Minority Rights Group",
+        role: "Full-stack",
+        text: "Talk to Loop: Angular, Node.js, Twilio voice flows, AWS pipelines.",
+      },
+      {
+        period: "Aug 2021 – Apr 2022",
+        place: "Webdiller",
+        role: "Frontend",
+        text: "Catalog, filters and lead forms on a live PHP store.",
+      },
+    ],
+    cases: [
+      {
+        id: "bot",
+        kicker: "Own project · 2026",
+        name: "Job application bot",
+        blurb:
+          "Finds vacancies on four platforms, writes a letter for each one and keeps up the conversation with employers.",
+        lead: "I wrote it for my own job search. The bot reads the whole vacancy, checks it against my experience and writes a letter only from things I have actually done. The model runs locally, so neither the vacancies nor my data leave my machine.",
+        metrics: [
+          { value: 4, label: "platforms: hh.ru, Habr Career, Wellfound, Telegram" },
+          { value: 6, label: "message types told apart in chats" },
+          { value: 10, prefix: "~", label: "k lines of TypeScript" },
+          { value: 85, label: "Vitest tests" },
+        ],
+        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
+        visual: "terminal",
+        lines: [
+          "$ npm run scan",
+          "hh.ru · Habr Career · Wellfound · Telegram channels",
+          "47 new vacancies found",
+          "− hard rules: 19 rejected on stack, format, region",
+          "LLM score: 11 of 28 are a fit",
+          "fullstack resume → letter → linter → revision",
+          "− fact check: 1 unsupported sentence removed",
+          "questionnaire: 6 fields, experience computed in code",
+          "✓ 11 sent · report sent-2026-12-07.md",
+          "observer: call invitation → handed to Leon",
+        ],
+        points: [
+          {
+            title: "Letter fact check",
+            text: "The model flags sentences my profile does not back up, and code cuts them out. A list of things I must never claim lives in config and goes into every prompt.",
+          },
+          {
+            title: "Style linter and revisions",
+            text: "Stock phrases, length, ties to the vacancy text. A new draft is accepted only if it beats the previous one.",
+          },
+          {
+            title: "Prompt injection guard",
+            text: "Vacancies sometimes hide instructions for AI or code words. The prompt and the code keep data apart from commands.",
+          },
+          {
+            title: "Employer conversations",
+            text: "A classifier tells a question from a test task, an invitation, a rejection or an offer. Test tasks and invitations come to me; routine questions get an answer after the bot re-reads the chat.",
+          },
+          {
+            title: "An LLM on 8 GB of VRAM",
+            text: "Gemma 4 26B MoE in a 4-bit quant on llama.cpp with a 32k context. Some experts run on the CPU so the long profile prompt fits.",
+          },
+          {
+            title: "No duplicates, no surprises",
+            text: "If the hh UI fails after a click, the bot checks whether the application went through before retrying. Everything starts in dry-run, and every sent application lands in a report.",
+          },
+        ],
+        note: "The repository is private: it holds personal data and account settings.",
+      },
+      {
+        id: "factory",
+        kicker: "Own project · 2026",
+        name: "Content factory",
+        blurb: "An AI cartoon series from script to publishing on six platforms.",
+        lead: "I built a pipeline that turns a script into a finished episode: frames, scene videos, voices, editing, subtitles. It runs on my own build of a generative node editor; I wrote the editing and line-replacement nodes myself. I publish the episodes and run the channels on YouTube, Instagram, Telegram, VK, VK Video and Rutube.",
+        metrics: [
+          { value: 6, label: "series in progress" },
+          { value: 150, prefix: "~", label: "scenes across 30 scripts" },
+          { value: 25, prefix: "~", label: "finished episodes" },
+          { value: 14.5, prefix: "$", decimals: 1, label: "cost per episode" },
+        ],
+        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
+        visual: "graph",
+        lines: [
+          "Script|scenes, lines, prompts",
+          "Frames|Nano Banana · Flux",
+          "Scene video|Seedance 480p → 720p",
+          "Voice|ElevenLabs · Qwen3-TTS",
+          "Editing|custom ffmpeg node",
+          "Subtitles|demucs + faster-whisper",
+          "6 platforms|YouTube · Telegram · VK · …",
+        ],
+        points: [
+          {
+            title: "Custom nodes",
+            text: "“Montage” joins up to 16 clips and tracks with transitions and loudness normalization, in 9:16 and 16:9. “Line replace” re-voices one sentence with a local TTS without regenerating the scene.",
+          },
+          {
+            title: "Episode economics",
+            text: "Drafts in 480p, final in 720p, about $14.5 per episode. Generation cost is computed before the run, from clip duration.",
+          },
+          {
+            title: "Auto subtitles",
+            text: "demucs separates voice from music, faster-whisper transcribes. YouTube gets an .srt, other platforms get video with burned-in subtitles.",
+          },
+          {
+            title: "Running the channels",
+            text: "Each platform gets its own descriptions, limits and tags. Telegram has daily rubrics and semi-automatic posting: a bot drafts the post, I approve it with a button.",
+          },
+          {
+            title: "Influencer seeding",
+            text: "I pick nano and micro channels by engagement, not follower count. One promo code per channel and a deal tracker from first email to sign-ups and payments.",
+          },
+        ],
+        note: "The platform and scripts live in a private repository.",
       },
     ],
     featured: [
       {
         name: "LAQUE Shop",
         blurb: "Production cosmetics store",
-        stack: "Next.js · NestJS · Prisma · PostgreSQL · Docker · Figma",
+        stack: "NestJS · Next.js · Prisma · PostgreSQL · MoySklad · YooKassa · Docker",
         description:
-          "Catalog, orders, coupons, payments and admin on a VPS — migrated from legacy WordPress/MySQL. UI designed in Figma before release.",
+          "Moved the store from WordPress/WooCommerce to NestJS + Next.js: about 30 idempotent ETL scripts, and customer passwords carried over without a reset. Connected MoySklad, YooKassa, BNPL, fiscal receipts and loyalty, with post-payment retries on exponential backoff. About 470 commits, servers and releases included.",
         url: "https://laque-shop.ru",
         gallery: [
           "/media/projects/laque/desktop.png",
@@ -338,64 +647,21 @@ const copy = {
         ],
       },
       {
-        name: "Kuponator",
-        blurb: "Coupons / promo platform",
-        stack: "Next.js monorepo · PostgreSQL · Docker · Nginx · Figma",
-        description:
-          "Merchants, promo flows, QR coupons, auth and production-oriented compose setup.",
-        url: "https://www.kuponator.pro",
-        mockupNote: true,
-      },
-      {
-        name: "Creon",
-        blurb: "Marketing agency website",
-        stack: "React · Express · Strapi · PostgreSQL · Docker · Figma",
-        description:
-          "Corporate site with CMS, case studies, forms and a production-ready backend.",
-        url: "https://creon-cg.com",
-        mockupNote: true,
-      },
-      {
         name: "nodefy.pro",
-        blurb: "Visual node platform",
-        stack: "React / Vite · NestJS · Prisma · Redis · XYFlow · Docker · Figma",
+        blurb: "Node-based AI generation platform",
+        stack: "NestJS · Prisma · BullMQ · Redis · React Flow · SSE · Docker",
         description:
-          "Node-based product: workflow editor, queues, API and web in one monorepo.",
+          "Users build image, video and audio generation workflows out of nodes. About 470 of 510 commits are mine: a BullMQ DAG runner with input-fingerprint caching, billing with HMAC webhooks and reconciliation, auth with refresh token rotation, run statuses over SSE.",
         url: "https://nodefy.pro",
         mockupNote: true,
       },
       {
-        name: "Talk to Loop (MRG)",
-        blurb: "Humanitarian feedback platform",
-        stack: "Angular · Node.js · Twilio · WhatsApp · AWS · Figma",
+        name: "UGK Granite",
+        blurb: "New website for Ural Mining Company",
+        stack: "Laravel 10 · Filament 3 · Nuxt 3 · MySQL · Docker · Nginx · Figma",
         description:
-          "Work on Loop for Minority Rights Group: Angular frontend and Node.js API; voice flows via Twilio; WhatsApp bot setup; AWS pipeline fixes. Anonymous multilingual feedback platform (voice/SMS/WhatsApp and more) with moderation, translation, and referral flows for aid organizations.",
-        url: "https://minorityrights.org/talk-to-loop/",
-        mockupNote: true,
-      },
-      {
-        name: "KUB8 Academy",
-        blurb: "Personalized academy courses",
-        stack: "Laravel · Vue",
-        description:
-          "Personalized courses for KUB8 Academy students on Laravel + Vue: individual learning paths, progress through the Key programme, tied to Master/Expert packages and curator support.",
-        url: "https://kub-8.com/academy/",
-      },
-      {
-        name: "Pchelka",
-        blurb: "Telegram shop",
-        stack: "Aiogram 3 · Django / DRF · Next.js Mini App · PostgreSQL · Docker",
-        description:
-          "Full commerce loop inside Telegram: catalog, cart, orders, FAQ, bot + WebApp on one PostgreSQL as source of truth.",
-        url: "https://github.com/Lleonsnow/Pchelka",
-      },
-      {
-        name: "GranitShop",
-        blurb: "Stone / granite store — Figma + code, unreleased",
-        stack: "Figma · Laravel · Vue · Docker",
-        description:
-          "Full UI in Figma (responsive, catalog, deposits, product page, checkout) and Laravel + Vue implementation. Never shipped publicly.",
-        url: "https://github.com/Lleonsnow/GranitShop",
+          "Built from scratch while at UGK: a granite product catalog, quarries, projects, articles, regions and multiple languages. The project is split into three repositories: a Nuxt 3 frontend with SSR and sitemaps, a Laravel API backend with a Filament admin (roles, activity log, media library, health checks), and deploy with Docker Compose for dev and prod, Nginx bot blocking and auto-deploy. About 1,000 commits, UI designed in Figma first.",
+        url: null,
         gallery: [
           "/media/projects/granit/figma-home.png",
           "/media/projects/granit/figma-catalog.png",
@@ -409,6 +675,57 @@ const copy = {
         ],
       },
       {
+        name: "Creon",
+        blurb: "Marketing agency website",
+        stack: "React · GSAP · Express · Strapi · Bitrix24 · Docker",
+        description:
+          "Rewrote the home page scroll on ScrollTrigger + Lenis, case studies come from Strapi. The Express backend got zod validation, rate limiting, and leads with attachments sent to Bitrix24 and email.",
+        url: "https://creon-cg.com",
+        mockupNote: true,
+      },
+      {
+        name: "Kuponator",
+        blurb: "Coupons and gift certificates",
+        stack: "Next.js · Prisma · PostgreSQL · Docker · Nginx",
+        description:
+          "user / merchant / admin roles, JWT in HttpOnly cookies, rate limiting, HTML sanitization, upload checks by magic bytes, Admitad XML promo feed import.",
+        url: "https://www.kuponator.pro",
+        mockupNote: true,
+      },
+      {
+        name: "Voice assistant for calls",
+        blurb: "Real-time knowledge base hints, no cloud",
+        stack: "Python · ONNX · RAG · llama.cpp · SSE",
+        description:
+          "Listens to a call and suggests an answer to the specialist. GigaAM speech recognition (ONNX), hybrid search over 600+ knowledge base sections, Qwen 9B locally via llama.cpp, a hint window over SSE. Quality is checked by replaying session logs.",
+        url: null,
+      },
+      {
+        name: "Talk to Loop (MRG)",
+        blurb: "Humanitarian feedback platform",
+        stack: "Angular · Node.js · Twilio · WhatsApp · AWS",
+        description:
+          "Anonymous multilingual feedback platform for Minority Rights Group. I worked on Twilio voice flows, the WhatsApp bot, AWS pipeline fixes and the Angular frontend.",
+        url: "https://minorityrights.org/talk-to-loop/",
+        mockupNote: true,
+      },
+      {
+        name: "KUB8 Academy",
+        blurb: "Personalized academy courses",
+        stack: "Laravel · Vue · MySQL",
+        description:
+          "Individual learning paths, progress through the Key programme, Master / Expert packages and curator support. I was the only developer.",
+        url: "https://kub-8.com/academy/",
+      },
+      {
+        name: "Pchelka",
+        blurb: "Telegram shop",
+        stack: "Aiogram 3 · Django / DRF · Next.js Mini App · PostgreSQL · Docker",
+        description:
+          "Catalog, cart and orders inside Telegram: the bot and the Mini App share one PostgreSQL, initData is verified by HMAC, Django sends bot notifications via on_commit.",
+        url: "https://github.com/Lleonsnow/Pchelka",
+      },
+      {
         name: "banking-system",
         blurb: "Double-entry ledger",
         stack: "NestJS · TypeORM · React · PostgreSQL · Docker · JWT",
@@ -417,40 +734,32 @@ const copy = {
         url: "https://github.com/Lleonsnow/banking-system",
       },
       {
-        name: "file-exchange-task",
-        blurb: "File pipeline backend",
-        stack: "FastAPI · Celery · Redis · PostgreSQL · Next.js · Docker",
-        description:
-          "Layered API (api → services → repositories), one Celery worker pipeline, alerts, pytest/mypy/ruff.",
-        url: "https://github.com/Lleonsnow/file-exchange-task",
-      },
-      {
         name: "TraceDock",
-        blurb: "Observability platform",
-        stack: "TypeScript · microservices · auth · ingest · alerts · UI",
+        blurb: "Observability platform, pet project",
+        stack: "NestJS · RabbitMQ · ClickHouse · TypeScript",
         description:
-          "Ingest, analytics and alerting surface — auth through operational UI.",
-        url: "https://github.com/Lleonsnow/TraceDock",
+          "Microservices: event ingest into RabbitMQ with a DLQ, batched writes to ClickHouse, alerts to Slack, Telegram and email.",
+        url: null,
       },
     ],
     more: [
       {
         name: "Pchelka-CRM",
-        blurb: "CRM companion for the shop ecosystem",
-        stack: "NestJS, TypeScript, Docker",
-        url: "https://github.com/Lleonsnow/Pchelka-CRM",
+        blurb: "CRM and client portal for a web studio: RBAC, WebSocket chats, AES-256-GCM credential encryption",
+        stack: "NestJS, Prisma, BullMQ, Next.js",
+        url: null,
       },
       {
-        name: "girl",
-        blurb: "Personal site + CMS",
-        stack: "Nuxt 3, Django, PostgreSQL",
-        url: "https://github.com/Lleonsnow/girl",
+        name: "file-exchange-task",
+        blurb: "File pipeline backend: api → services → repositories, pytest / mypy / ruff",
+        stack: "FastAPI, Celery, Redis, PostgreSQL",
+        url: "https://github.com/Lleonsnow/file-exchange-task",
       },
       {
-        name: "Trendsee",
-        blurb: "Content platform with JWT auth",
-        stack: "FastAPI, Vue 3, Redis, PostgreSQL",
-        url: "https://github.com/Lleonsnow/Trendsee",
+        name: "credit-risk-summary",
+        blurb: "Credit portfolio risk summary: YAML semantic model and a dashboard",
+        stack: "PostgreSQL, YAML, Vega-Lite",
+        url: "https://github.com/Lleonsnow/credit-risk-summary",
       },
       {
         name: "table_task",
@@ -458,32 +767,17 @@ const copy = {
         stack: "Next.js, Express, Docker",
         url: "https://github.com/Lleonsnow/table_task",
       },
-    ],
-    smaller: [
       {
-        name: "Habit_bot",
-        blurb: "Habit tracking Telegram bot",
-        url: "https://github.com/Lleonsnow/Habit_bot.github.io",
+        name: "digital-business-card",
+        blurb: "Business card GraphQL API",
+        stack: "NestJS, Prisma, Docker",
+        url: "https://github.com/Lleonsnow/digital-business-card",
       },
       {
-        name: "beauty_bot",
-        blurb: "Telegram bot for beauty / booking",
-        url: "https://github.com/Lleonsnow/beauty_bot",
-      },
-      {
-        name: "twitter_clone",
-        blurb: "Microblogging API",
-        url: "https://github.com/Lleonsnow/twitter_clone",
-      },
-      {
-        name: "api_links",
-        blurb: "Short links service",
-        url: "https://github.com/Lleonsnow/api_links",
-      },
-      {
-        name: "Sinchronizer_v.01",
-        blurb: "Local ↔ Yandex Disk sync",
-        url: "https://github.com/Lleonsnow/Sinchronizer_v.01",
+        name: "girl",
+        blurb: "Personal site + CMS",
+        stack: "Nuxt 3, Django, PostgreSQL",
+        url: "https://github.com/Lleonsnow/girl",
       },
     ],
   },
@@ -509,10 +803,11 @@ export function getSite(locale: Locale) {
     })),
     ui: t.ui,
     strengths: t.strengths,
+    experience: t.experience,
+    cases: t.cases,
     stack: shared.stack,
     featured: t.featured,
     more: t.more,
-    smaller: t.smaller,
   };
 }
 

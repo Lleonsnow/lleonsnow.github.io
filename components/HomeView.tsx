@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { AiCases } from "@/components/AiCases";
 import { ProjectList } from "@/components/ProjectList";
+import { ScrambleText } from "@/components/ScrambleText";
 import { getSite } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 import { localizedPath } from "@/lib/i18n";
@@ -12,7 +14,9 @@ export function HomeView({ locale }: { locale: Locale }) {
     <>
       <section className={styles.hero} aria-label={site.ui.intro}>
         <p className={styles.brand}>{site.name}</p>
-        <h1 className={styles.headline}>{site.headline}</h1>
+        <h1 className={styles.headline}>
+          <ScrambleText text={site.headline} />
+        </h1>
         <p className={styles.tagline}>{site.tagline}</p>
         <div className={`${styles.cta} ctaTarget`}>
           <a
@@ -32,15 +36,16 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="stack-heading">
-        <h2 id="stack-heading" className={styles.sectionTitle}>
-          {site.ui.stack}
+      <section className={styles.section} aria-labelledby="cases-heading">
+        <h2 id="cases-heading" className={styles.sectionTitle}>
+          {site.ui.cases}
         </h2>
-        <ul className={styles.stack}>
-          {site.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <p className={styles.sectionLead}>{site.ui.casesLead}</p>
+        <AiCases
+          site={site}
+          compact
+          moreHref={localizedPath(locale, "/projects")}
+        />
       </section>
 
       <section className={styles.section} aria-labelledby="featured-heading">
@@ -53,6 +58,17 @@ export function HomeView({ locale }: { locale: Locale }) {
             {site.ui.allProjects}
           </Link>
         </p>
+      </section>
+
+      <section className={styles.section} aria-labelledby="stack-heading">
+        <h2 id="stack-heading" className={styles.sectionTitle}>
+          {site.ui.stack}
+        </h2>
+        <ul className={styles.stack}>
+          {site.stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.contactStrip} aria-label={site.ui.contact}>
