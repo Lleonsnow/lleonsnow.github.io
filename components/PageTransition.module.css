@@ -23,7 +23,7 @@
 
 .stage :is(h1, h2, h3, p, li),
 .stage :global(.ctaTarget) {
-  animation: textIn 1.2s ease both;
+  animation: textIn 1.2s ease backwards;
 }
 
 .stage :is(h1) {

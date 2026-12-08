@@ -46,6 +46,7 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
   const [view, setView] = useState<"desktop" | "phone">("phone");
   const windowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef(0);
   const screen = screens[tab];
   const slides = screen.mobile ?? [];
   const hasDesktop = Boolean(screen.desktop?.length);
@@ -75,13 +76,23 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
       if (event.key === "ArrowRight") goSlide(slide + 1);
       if (event.key === "ArrowLeft") goSlide(slide - 1);
     };
-    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full, slide, goSlide]);
+
+  useEffect(() => {
+    if (!full) return;
+    document.documentElement.style.overflow = "hidden";
     return () => {
       document.documentElement.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      window.scrollTo({ top: scrollRef.current, behavior: "instant" });
     };
-  }, [full, slide, goSlide]);
+  }, [full]);
+
+  const toggleFull = () => {
+    if (!full) scrollRef.current = window.scrollY;
+    setFull(!full);
+  };
 
   const onTrackScroll = () => {
     const track = trackRef.current;
@@ -140,7 +151,7 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
               </button>
             </div>
           ) : null}
-          <button type="button" className={styles.expand} onClick={() => setFull(!full)}>
+          <button type="button" className={styles.expand} onClick={toggleFull}>
             {full ? labels.collapse : labels.expand}
           </button>
         </div>

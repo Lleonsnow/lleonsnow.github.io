@@ -298,8 +298,8 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  --screen-h: calc(100dvh - 6.5rem);
-  --phone-w: min(24rem, calc((100dvh - 9rem) * 0.48));
+  --screen-h: calc(100dvh - 11rem);
+  --phone-w: min(24rem, calc((100dvh - 11rem) * 0.5));
   padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
   background: #020f0d;
 }
