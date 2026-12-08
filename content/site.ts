@@ -604,19 +604,19 @@ const copy = {
         blurb: "Антифрод платежей в реальном времени на Kafka",
         metrics: [
           { value: 1000, prefix: "≈", label: "транзакций/с через весь конвейер на одной машине" },
-          { value: 1700, prefix: "≈", label: "сообщений/с на один feature-worker" },
+          { value: 724, label: "тыс. списаний под сбоями PSP: суммы с ledger сошлись до копейки, двойных нет" },
           { value: 31, prefix: "≤", label: "секунд на восстановление после kill -9, без потерь и DLQ" },
-          { value: 46, label: "тестов, интеграционные на testcontainers" },
+          { value: 60, label: "тестов: testcontainers, Hypothesis-инварианты денег, CI" },
         ],
         points: [
           { title: "Доставка без потерь", text: "Transactional outbox, ручной коммит offset, идемпотентность в Redis, retry-топики и DLQ. Падение воркера, рестарт Kafka и недоступность Redis проверены хаос-сценариями." },
-          { title: "Деньги", text: "Saga hold → capture / release в ledger: атомарный SQL без SELECT FOR UPDATE, микробатчи в одной транзакции БД, UNIQUE вместо проверок в коде." },
+          { title: "Деньги", text: "Saga hold → списание через эмулятор PSP со сбоями → capture / release. Вебхуки с HMAC и дедупликацией, частичные возвраты с резервом суммы, суточные лимиты, сверка с отчётом провайдера. Каждая операция ledger — один атомарный SQL." },
           { title: "Скоринг", text: "Признаки в окнах Redis одним Lua-скриптом, модель sklearn в ProcessPoolExecutor микробатчами, правила и пороги — чистые функции." },
           { title: "Наблюдаемость", text: "Сквозные трейсы через Kafka, exemplars с графика латентности в трейс, логи в Loki, дашборды и алерты в Grafana. Нагрузку 100–100 000 RPS задаёт ползунок." },
         ],
         stack: "Python · Kafka · Redis · PostgreSQL · scikit-learn · OpenTelemetry · Grafana · Docker",
         description:
-          "Event-driven конвейер: транзакция проходит признаки, ML-скоринг, решение и ledger через Kafka. At-least-once с идемпотентностью, saga hold/capture, хаос-тесты, полная наблюдаемость.",
+          "Event-driven конвейер: транзакция проходит признаки, ML-скоринг, решение, ledger и списание у платёжного провайдера через Kafka. At-least-once с идемпотентностью, сверка с PSP, хаос-тесты, полная наблюдаемость.",
         url: "https://github.com/Lleonsnow/txguard",
         note: "Дашборды Grafana во время нагрузки и хаос-сценариев.",
         screens: [
@@ -1368,19 +1368,19 @@ const copy = {
         blurb: "Real-time payment fraud detection on Kafka",
         metrics: [
           { value: 1000, prefix: "≈", label: "transactions/s through the whole pipeline on one machine" },
-          { value: 1700, prefix: "≈", label: "messages/s per feature-worker" },
+          { value: 724, label: "thousand charges under PSP faults: totals match the ledger to the cent, no double charges" },
           { value: 31, prefix: "≤", label: "seconds to recover after kill -9, nothing lost, no DLQ" },
-          { value: 46, label: "tests, integration ones on testcontainers" },
+          { value: 60, label: "tests: testcontainers, Hypothesis money invariants, CI" },
         ],
         points: [
           { title: "No lost events", text: "Transactional outbox, manual offset commits, Redis idempotency, retry topics and a DLQ. Worker crashes, a Kafka restart and a Redis outage are covered by chaos scenarios." },
-          { title: "Money", text: "Ledger saga hold → capture / release: atomic SQL without SELECT FOR UPDATE, micro-batches in one DB transaction, UNIQUE constraints instead of checks in code." },
+          { title: "Money", text: "Saga hold → charge through a fault-injecting PSP emulator → capture / release. HMAC-signed deduplicated webhooks, partial refunds with a reserved amount, daily limits, reconciliation against the provider report. Every ledger operation is one atomic SQL statement." },
           { title: "Scoring", text: "Features in Redis windows via one Lua script, an sklearn model in a ProcessPoolExecutor in micro-batches, rules and thresholds as pure functions." },
           { title: "Observability", text: "End-to-end traces through Kafka, exemplars from the latency chart to the trace, logs in Loki, Grafana dashboards and alerts. A slider sets the load from 100 to 100,000 RPS." },
         ],
         stack: "Python · Kafka · Redis · PostgreSQL · scikit-learn · OpenTelemetry · Grafana · Docker",
         description:
-          "Event-driven pipeline: a transaction goes through features, ML scoring, a decision and the ledger over Kafka. At-least-once with idempotency, a hold/capture saga, chaos tests, full observability.",
+          "Event-driven pipeline: a transaction goes through features, ML scoring, a decision, the ledger and a charge at the payment provider over Kafka. At-least-once with idempotency, reconciliation with the PSP, chaos tests, full observability.",
         url: "https://github.com/Lleonsnow/txguard",
         note: "Grafana dashboards during load and chaos scenarios.",
         screens: [
