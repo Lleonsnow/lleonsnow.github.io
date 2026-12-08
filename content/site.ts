@@ -606,7 +606,7 @@ const copy = {
           { value: 1000, prefix: "≈", label: "транзакций/с через весь конвейер на одной машине" },
           { value: 724, label: "тыс. списаний под сбоями PSP: суммы с ledger сошлись до копейки, двойных нет" },
           { value: 31, prefix: "≤", label: "секунд на восстановление после kill -9, без потерь и DLQ" },
-          { value: 60, label: "тестов: testcontainers, Hypothesis-инварианты денег, CI" },
+          { value: 67, label: "тестов: testcontainers, Hypothesis-инварианты денег, CI" },
         ],
         points: [
           { title: "Доставка без потерь", text: "Transactional outbox, ручной коммит offset, идемпотентность в Redis, retry-топики и DLQ. Падение воркера, рестарт Kafka и недоступность Redis проверены хаос-сценариями." },
@@ -1370,7 +1370,7 @@ const copy = {
           { value: 1000, prefix: "≈", label: "transactions/s through the whole pipeline on one machine" },
           { value: 724, label: "thousand charges under PSP faults: totals match the ledger to the cent, no double charges" },
           { value: 31, prefix: "≤", label: "seconds to recover after kill -9, nothing lost, no DLQ" },
-          { value: 60, label: "tests: testcontainers, Hypothesis money invariants, CI" },
+          { value: 67, label: "tests: testcontainers, Hypothesis money invariants, CI" },
         ],
         points: [
           { title: "No lost events", text: "Transactional outbox, manual offset commits, Redis idempotency, retry topics and a DLQ. Worker crashes, a Kafka restart and a Redis outage are covered by chaos scenarios." },
