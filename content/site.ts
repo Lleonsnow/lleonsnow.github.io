@@ -10,6 +10,7 @@ const stack = [
   "PostgreSQL",
   "Redis",
   "BullMQ",
+  "Kafka",
   "Docker",
   "Nginx",
   "Python",
@@ -594,6 +595,33 @@ const copy = {
               "/media/projects/pchelka-crm/mobile/login-01.jpg",
             ],
           },
+        ],
+      },
+      {
+        id: "txguard",
+        kicker: "Open source · учебный highload-проект · 2026",
+        name: "txguard",
+        blurb: "Антифрод платежей в реальном времени на Kafka",
+        metrics: [
+          { value: 1000, prefix: "≈", label: "транзакций/с через весь конвейер на одной машине" },
+          { value: 1700, prefix: "≈", label: "сообщений/с на один feature-worker" },
+          { value: 31, prefix: "≤", label: "секунд на восстановление после kill -9, без потерь и DLQ" },
+          { value: 46, label: "тестов, интеграционные на testcontainers" },
+        ],
+        points: [
+          { title: "Доставка без потерь", text: "Transactional outbox, ручной коммит offset, идемпотентность в Redis, retry-топики и DLQ. Падение воркера, рестарт Kafka и недоступность Redis проверены хаос-сценариями." },
+          { title: "Деньги", text: "Saga hold → capture / release в ledger: атомарный SQL без SELECT FOR UPDATE, микробатчи в одной транзакции БД, UNIQUE вместо проверок в коде." },
+          { title: "Скоринг", text: "Признаки в окнах Redis одним Lua-скриптом, модель sklearn в ProcessPoolExecutor микробатчами, правила и пороги — чистые функции." },
+          { title: "Наблюдаемость", text: "Сквозные трейсы через Kafka, exemplars с графика латентности в трейс, логи в Loki, дашборды и алерты в Grafana. Нагрузку 100–100 000 RPS задаёт ползунок." },
+        ],
+        stack: "Python · Kafka · Redis · PostgreSQL · scikit-learn · OpenTelemetry · Grafana · Docker",
+        description:
+          "Event-driven конвейер: транзакция проходит признаки, ML-скоринг, решение и ledger через Kafka. At-least-once с идемпотентностью, saga hold/capture, хаос-тесты, полная наблюдаемость.",
+        url: "https://github.com/Lleonsnow/txguard",
+        note: "Дашборды Grafana во время нагрузки и хаос-сценариев.",
+        screens: [
+          { label: "Overview", desktop: ["/media/projects/txguard/overview.jpg"] },
+          { label: "Workers", desktop: ["/media/projects/txguard/workers.jpg"] },
         ],
       },
       {
@@ -1331,6 +1359,33 @@ const copy = {
               "/media/projects/pchelka-crm/mobile/login-01.jpg",
             ],
           },
+        ],
+      },
+      {
+        id: "txguard",
+        kicker: "Open source · highload study project · 2026",
+        name: "txguard",
+        blurb: "Real-time payment fraud detection on Kafka",
+        metrics: [
+          { value: 1000, prefix: "≈", label: "transactions/s through the whole pipeline on one machine" },
+          { value: 1700, prefix: "≈", label: "messages/s per feature-worker" },
+          { value: 31, prefix: "≤", label: "seconds to recover after kill -9, nothing lost, no DLQ" },
+          { value: 46, label: "tests, integration ones on testcontainers" },
+        ],
+        points: [
+          { title: "No lost events", text: "Transactional outbox, manual offset commits, Redis idempotency, retry topics and a DLQ. Worker crashes, a Kafka restart and a Redis outage are covered by chaos scenarios." },
+          { title: "Money", text: "Ledger saga hold → capture / release: atomic SQL without SELECT FOR UPDATE, micro-batches in one DB transaction, UNIQUE constraints instead of checks in code." },
+          { title: "Scoring", text: "Features in Redis windows via one Lua script, an sklearn model in a ProcessPoolExecutor in micro-batches, rules and thresholds as pure functions." },
+          { title: "Observability", text: "End-to-end traces through Kafka, exemplars from the latency chart to the trace, logs in Loki, Grafana dashboards and alerts. A slider sets the load from 100 to 100,000 RPS." },
+        ],
+        stack: "Python · Kafka · Redis · PostgreSQL · scikit-learn · OpenTelemetry · Grafana · Docker",
+        description:
+          "Event-driven pipeline: a transaction goes through features, ML scoring, a decision and the ledger over Kafka. At-least-once with idempotency, a hold/capture saga, chaos tests, full observability.",
+        url: "https://github.com/Lleonsnow/txguard",
+        note: "Grafana dashboards during load and chaos scenarios.",
+        screens: [
+          { label: "Overview", desktop: ["/media/projects/txguard/overview.jpg"] },
+          { label: "Workers", desktop: ["/media/projects/txguard/workers.jpg"] },
         ],
       },
       {
