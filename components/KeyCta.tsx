@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./KeyCta.module.css";
-
-const FRAME_COUNT = 150;
-const FRAME_MS = 40;
-
-function frameSrc(index: number) {
-  return `/media/key/Key_01_${index}.png`;
-}
 
 type Props = {
   href: string;
@@ -16,24 +9,25 @@ type Props = {
 };
 
 export function KeyCta({ href, label }: Props) {
-  const [frame, setFrame] = useState(0);
-
-  useEffect(() => {
-    for (let i = 0; i < FRAME_COUNT; i += 1) {
-      const img = new Image();
-      img.src = frameSrc(i);
-    }
-  }, []);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) return;
+    const video = videoRef.current;
+    if (!video) return;
 
-    const timer = window.setInterval(() => {
-      setFrame((current) => (current + 1) % FRAME_COUNT);
-    }, FRAME_MS);
+    const sync = () => {
+      if (media.matches) {
+        video.pause();
+        video.currentTime = 0;
+      } else {
+        void video.play().catch(() => {});
+      }
+    };
 
-    return () => window.clearInterval(timer);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
   }, []);
 
   return (
@@ -45,20 +39,19 @@ export function KeyCta({ href, label }: Props) {
       aria-label={label}
     >
       <span className={styles.stage}>
-        {Array.from({ length: FRAME_COUNT }, (_, index) => (
-          <img
-            key={index}
-            className={
-              index === frame ? `${styles.frame} ${styles.show}` : styles.frame
-            }
-            src={frameSrc(index)}
-            alt=""
-            width={540}
-            height={540}
-            draggable={false}
-            decoding="async"
-          />
-        ))}
+        <video
+          ref={videoRef}
+          className={styles.frame + " " + styles.show}
+          src="/media/key/key.webm"
+          poster="/media/key/poster.webp"
+          width={540}
+          height={540}
+          muted
+          loop
+          playsInline
+          autoPlay
+          aria-hidden="true"
+        />
       </span>
     </a>
   );
