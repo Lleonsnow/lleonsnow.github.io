@@ -33,6 +33,14 @@
   color: var(--accent);
 }
 
+.ext {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.6em;
+  vertical-align: 0.35em;
+  color: var(--accent);
+}
+
 .blurb {
   margin: 0 0 0.35rem;
   color: var(--muted);
