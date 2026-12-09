@@ -16,7 +16,7 @@ type Props = {
   compact?: boolean;
 };
 
-function Shot({ src }: { src: string }) {
+function Shot({ src, alt }: { src: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -29,7 +29,7 @@ function Shot({ src }: { src: string }) {
       <img
         ref={ref}
         src={src}
-        alt=""
+        alt={alt}
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
@@ -166,9 +166,9 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
               <i />
               <span>{screen.label}</span>
             </div>
-            <div ref={windowRef} className={styles.window} tabIndex={0} aria-label={`${name}: ${screen.label}`}>
+            <div ref={windowRef} className={styles.window} tabIndex={0} role="region" aria-label={`${name}: ${screen.label}`}>
               {screen.desktop!.map((src) => (
-                <Shot key={src} src={src} />
+                <Shot key={src} src={src} alt={`${name} — ${screen.label}`} />
               ))}
             </div>
           </div>
@@ -182,11 +182,12 @@ export function ProjectStage({ name, screens, labels, compact }: Props) {
                 className={styles.track}
                 onScroll={onTrackScroll}
                 tabIndex={0}
+                role="region"
                 aria-label={`${name}: ${screen.label}, ${labels.phone}`}
               >
                 {slides.map((src) => (
                   <div key={src} className={styles.slide}>
-                    <Shot src={src} />
+                    <Shot src={src} alt={`${name} — ${screen.label}`} />
                   </div>
                 ))}
               </div>

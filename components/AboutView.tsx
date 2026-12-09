@@ -1,3 +1,4 @@
+import { ContactStrip } from "@/components/ContactStrip";
 import { getSite } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 import styles from "@/app/about/page.module.css";
@@ -30,7 +31,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         </h2>
         <ol className={styles.timeline}>
           {site.experience.map((item) => (
-            <li key={`${item.period}-${item.place}`} className={styles.timelineItem}>
+            <li key={item.period + "-" + item.place} className={styles.timelineItem}>
               <p className={styles.period}>{item.period}</p>
               <h3 className={styles.place}>
                 {item.place} <span>· {item.role}</span>
@@ -51,6 +52,8 @@ export function AboutView({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </section>
+
+      <ContactStrip locale={locale} />
     </div>
   );
 }

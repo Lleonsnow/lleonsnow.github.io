@@ -28,13 +28,13 @@ export function Header() {
             const active =
               item.path === "/"
                 ? pathname === homeHref
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                : pathname === item.href || pathname.startsWith(item.href + "/");
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={
-                  active ? `${styles.link} ${styles.linkActive}` : styles.link
+                  active ? styles.link + " " + styles.linkActive : styles.link
                 }
               >
                 {item.label}
@@ -43,7 +43,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className={styles.langs} aria-label="Language">
+        <nav className={styles.langs} aria-label={locale === "ru" ? "Язык" : "Language"}>
           {(["ru", "en"] as Locale[]).map((code) => {
             const href = switchLocalePath(pathname, code);
             const active = locale === code;
@@ -52,7 +52,7 @@ export function Header() {
                 key={code}
                 href={href}
                 className={
-                  active ? `${styles.lang} ${styles.langActive}` : styles.lang
+                  active ? styles.lang + " " + styles.langActive : styles.lang
                 }
                 hrefLang={code}
                 lang={code}
@@ -61,7 +61,7 @@ export function Header() {
               </Link>
             );
           })}
-        </div>
+        </nav>
       </div>
     </header>
   );

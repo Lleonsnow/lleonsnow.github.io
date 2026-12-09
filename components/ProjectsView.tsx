@@ -1,4 +1,5 @@
 import { AiCases } from "@/components/AiCases";
+import { ContactStrip } from "@/components/ContactStrip";
 import { ProjectList } from "@/components/ProjectList";
 import { getSite } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
@@ -37,6 +38,8 @@ export function ProjectsView({ locale }: { locale: Locale }) {
         </h2>
         <ProjectList projects={site.more} compact grid stageLabels={site.ui.stage} />
       </section>
+
+      <ContactStrip locale={locale} />
     </div>
   );
 }

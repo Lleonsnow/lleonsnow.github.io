@@ -214,7 +214,7 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
               <img
                 className={styles.full}
                 src={images[openAt]}
-                alt=""
+                alt={`${label} ${openAt + 1}`}
                 draggable={false}
                 style={{
                   transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
@@ -355,7 +355,7 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
             <i />
           </span>
           <span className={styles.screen}>
-            <img src={sized(images[0], "preview")} alt="" loading="lazy" decoding="async" />
+            <img src={sized(images[0], "preview")} alt={label} loading="lazy" decoding="async" />
           </span>
         </button>
       ) : null}
@@ -368,7 +368,7 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
               onClick={() => open(i + shift)}
               aria-label={`${label} ${i + shift + 1}`}
             >
-              <img src={sized(src, "thumbs")} alt="" loading="lazy" decoding="async" />
+              <img src={sized(src, "thumbs")} alt={`${label} ${i + shift + 1}`} loading="lazy" decoding="async" />
             </button>
           </li>
         ))}

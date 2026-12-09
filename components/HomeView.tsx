@@ -17,21 +17,21 @@ export function HomeView({ locale }: { locale: Locale }) {
           <ScrambleText text={site.headline} />
         </h1>
         <p className={styles.tagline}>{site.tagline}</p>
-        <div className={`${styles.cta} ctaTarget`}>
-          <a
+        <div className={styles.cta + " ctaTarget"}>
+          <Link
             className={styles.primary}
+            href={localizedPath(locale, "/contact")}
+          >
+            {site.ui.ctaContact}
+          </Link>
+          <a
+            className={styles.secondary}
             href={site.github.url}
             target="_blank"
             rel="noopener noreferrer"
           >
             {site.ui.ctaGithub}
           </a>
-          <Link
-            className={styles.secondary}
-            href={localizedPath(locale, "/contact")}
-          >
-            {site.ui.ctaContact}
-          </Link>
         </div>
       </section>
 
