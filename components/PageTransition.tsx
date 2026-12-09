@@ -21,8 +21,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <main className={styles.main}>
-      <div key={`${pathname}-${tick}`} className={styles.stage}>
+    <main id="main" className={styles.main} tabIndex={-1}>
+      <div key={pathname + "-" + tick} className={styles.stage}>
         {children}
       </div>
     </main>
