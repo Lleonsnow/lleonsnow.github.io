@@ -72,9 +72,11 @@ export function AiCases({
                         rel="noopener noreferrer"
                       >
                         {item.name}
-                        <span className={styles.ext} aria-hidden="true">
-                          ↗
-                        </span>
+                        {item.url.includes("github.com") ? null : (
+                          <span className={styles.ext} aria-hidden="true">
+                            ↗
+                          </span>
+                        )}
                       </a>
                     ) : (
                       item.name

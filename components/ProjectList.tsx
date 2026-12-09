@@ -50,9 +50,11 @@ export function ProjectList({
             {project.url ? (
               <a href={project.url} target="_blank" rel="noopener noreferrer">
                 {project.name}
-                <span className={styles.ext} aria-hidden="true">
-                  ↗
-                </span>
+                {project.url.includes("github.com") ? null : (
+                  <span className={styles.ext} aria-hidden="true">
+                    ↗
+                  </span>
+                )}
               </a>
             ) : (
               project.name
