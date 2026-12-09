@@ -41,6 +41,8 @@ const copy = {
   ru: {
     role: "Backend · Full-stack · AI-автоматизация",
     tagline: "Платежи · очереди · интеграции · LLM-конвейеры",
+    metaDescription: "Leon Snow — backend и full-stack разработчик: платежи, очереди, интеграции и LLM-конвейеры. Кейсы, стек и контакты.",
+    aboutDescription: "Fullstack-разработчик с уклоном в backend, 5 лет опыта. LAQUE на NestJS + Next.js, Nodefy с очередями и биллингом. Открыт к удалённым ролям.",
     headline: "Делаю рабочие продукты и автоматизирую рутину.",
     bio: "Fullstack-разработчик с уклоном в backend, 5 лет в разработке. Последние проекты: магазин LAQUE на NestJS + Next.js и AI-платформа Nodefy с очередями генераций и биллингом. В свободное время собираю свои AI-инструменты: бота откликов на локальной LLM и конвейер для AI-мультсериала.",
     openTo: "Открыт к ролям backend / full-stack, удалённо",
@@ -798,6 +800,8 @@ const copy = {
   en: {
     role: "Backend · Full-stack · AI automation",
     tagline: "Payments · queues · integrations · LLM pipelines",
+    metaDescription: "Leon Snow — backend / full-stack developer: payments, queues, integrations and LLM pipelines. Case studies, stack and contact.",
+    aboutDescription: "Backend-leaning full-stack developer with 5 years of experience. LAQUE on NestJS + Next.js, Nodefy with queues and billing. Open to remote roles.",
     headline: "I ship working products and automate the busywork.",
     bio: "Backend-leaning full-stack developer with 5 years in development. Recent work: the LAQUE store on NestJS + Next.js and the Nodefy AI platform with generation queues and billing. On the side I build my own AI tools: a job application bot on a local LLM and a production line for an AI cartoon series.",
     openTo: "Open to remote backend / full-stack roles",
@@ -1560,6 +1564,8 @@ export function getSite(locale: Locale) {
     fullName: shared.fullName,
     role: t.role,
     tagline: t.tagline,
+    metaDescription: t.metaDescription,
+    aboutDescription: t.aboutDescription,
     headline: t.headline,
     bio: t.bio,
     openTo: t.openTo,
