@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   locale: "ru",
   path: "/contact",
   title: site.ui.contact,
-  description: site.openTo,
+  description: site.contactDescription,
 });
 
 export default function ContactPage() {

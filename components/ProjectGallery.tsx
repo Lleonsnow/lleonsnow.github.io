@@ -21,7 +21,7 @@ type Props = {
 const MIN_SCALE = 1;
 
 const sized = (src: string, dir: "thumbs" | "preview") =>
-  src.replace(/\/([^/]+)\.(png|jpe?g)$/i, `/${dir}/$1.jpg`);
+  src.replace(/\/([^/]+)\.(png|jpe?g|webp)$/i, `/${dir}/$1.jpg`);
 const MAX_SCALE = 4;
 
 export function ProjectGallery({ images, label, note, variant = "strip" }: Props) {

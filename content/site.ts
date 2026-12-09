@@ -43,6 +43,8 @@ const copy = {
     tagline: "Платежи · очереди · интеграции · LLM-конвейеры",
     metaDescription: "Leon Snow — backend и full-stack разработчик: платежи, очереди, интеграции и LLM-конвейеры. Кейсы, стек и контакты.",
     aboutDescription: "Fullstack-разработчик с уклоном в backend, 5 лет опыта. LAQUE на NestJS + Next.js, Nodefy с очередями и биллингом. Открыт к удалённым ролям.",
+    projectsDescription: "Коммерческие и свои проекты Leon Snow: LAQUE, Nodefy, UGK Granite, платежи, очереди и AI-продукты. Кейсы, стек и скриншоты работ.",
+    contactDescription: "Связаться с Leon Snow через Telegram или GitHub. Эта визитка и есть резюме: открыт к удалённым ролям backend и full-stack.",
     headline: "Делаю рабочие продукты и автоматизирую рутину.",
     bio: "Fullstack-разработчик с уклоном в backend, 5 лет в разработке. Последние проекты: магазин LAQUE на NestJS + Next.js и AI-платформа Nodefy с очередями генераций и биллингом. В свободное время собираю свои AI-инструменты: бота откликов на локальной LLM и конвейер для AI-мультсериала.",
     openTo: "Открыт к ролям backend / full-stack, удалённо",
@@ -290,7 +292,7 @@ const copy = {
         screens: [
           {
             label: "Главная",
-            desktop: ["/media/projects/laque/home.jpg"],
+            desktop: ["/media/projects/laque/home.webp"],
             mobile: [
               "/media/projects/laque/mobile/home-01.jpg",
               "/media/projects/laque/mobile/home-02.jpg",
@@ -304,7 +306,7 @@ const copy = {
           },
           {
             label: "Каталог",
-            desktop: ["/media/projects/laque/catalog.jpg"],
+            desktop: ["/media/projects/laque/catalog.webp"],
             mobile: [
               "/media/projects/laque/mobile/catalog-01.jpg",
               "/media/projects/laque/mobile/catalog-02.jpg",
@@ -323,7 +325,7 @@ const copy = {
           },
           {
             label: "Товар",
-            desktop: ["/media/projects/laque/product.jpg"],
+            desktop: ["/media/projects/laque/product.webp"],
             mobile: [
               "/media/projects/laque/mobile/product-01.jpg",
               "/media/projects/laque/mobile/product-02.jpg",
@@ -337,7 +339,7 @@ const copy = {
           },
           {
             label: "Бренды и доставка",
-            desktop: ["/media/projects/laque/brands.jpg", "/media/projects/laque/delivery.jpg"],
+            desktop: ["/media/projects/laque/brands.webp", "/media/projects/laque/delivery.webp"],
             mobile: [
               "/media/projects/laque/mobile/brands-01.jpg",
               "/media/projects/laque/mobile/brands-02.jpg",
@@ -404,7 +406,7 @@ const copy = {
           },
           {
             label: "Лендинг",
-            desktop: ["/media/projects/nodefy/landing.jpg"],
+            desktop: ["/media/projects/nodefy/landing.webp"],
             mobile: [
               "/media/projects/nodefy/mobile/landing-01.jpg",
               "/media/projects/nodefy/mobile/landing-02.jpg",
@@ -451,7 +453,7 @@ const copy = {
         screens: [
           {
             label: "Главная",
-            desktop: ["/media/projects/granit/home-full.jpg"],
+            desktop: ["/media/projects/granit/home-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/home-01.jpg",
               "/media/projects/granit/mobile/home-02.jpg",
@@ -470,7 +472,7 @@ const copy = {
           },
           {
             label: "Каталог",
-            desktop: ["/media/projects/granit/catalog-full.jpg"],
+            desktop: ["/media/projects/granit/catalog-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/catalog-01.jpg",
               "/media/projects/granit/mobile/catalog-02.jpg",
@@ -491,7 +493,7 @@ const copy = {
           },
           {
             label: "Товар",
-            desktop: ["/media/projects/granit/product-full.jpg"],
+            desktop: ["/media/projects/granit/product-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/product-01.jpg",
               "/media/projects/granit/mobile/product-02.jpg",
@@ -507,11 +509,11 @@ const copy = {
           },
           {
             label: "Месторождения",
-            desktop: ["/media/projects/granit/deposits.jpg", "/media/projects/granit/deposit.jpg"],
+            desktop: ["/media/projects/granit/deposits.webp", "/media/projects/granit/deposit.webp"],
           },
           {
             label: "Заказ и партнёрам",
-            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.jpg", "/media/projects/granit/delivery.jpg", "/media/projects/granit/contacts.jpg"],
+            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.webp", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
           },
           {
             label: "Админка",
@@ -519,7 +521,7 @@ const copy = {
           },
           {
             label: "Figma",
-            desktop: ["/media/projects/granit/figma-home.png", "/media/projects/granit/figma-catalog.png", "/media/projects/granit/figma-solutions.png"],
+            desktop: ["/media/projects/granit/figma-home.webp", "/media/projects/granit/figma-catalog.png", "/media/projects/granit/figma-solutions.png"],
           },
         ],
       },
@@ -548,7 +550,7 @@ const copy = {
         screens: [
           {
             label: "Сайт агентства",
-            desktop: ["/media/projects/pchelka-crm/showcase.jpg"],
+            desktop: ["/media/projects/pchelka-crm/showcase.webp"],
             mobile: [
               "/media/projects/pchelka-crm/mobile/showcase-01.jpg",
               "/media/projects/pchelka-crm/mobile/showcase-02.jpg",
@@ -659,7 +661,7 @@ const copy = {
         screens: [
           {
             label: "Главная",
-            desktop: ["/media/projects/creon/home.jpg"],
+            desktop: ["/media/projects/creon/home.webp"],
             mobile: [
               "/media/projects/creon/mobile/home-01.jpg",
               "/media/projects/creon/mobile/home-02.jpg",
@@ -671,7 +673,7 @@ const copy = {
           },
           {
             label: "О компании",
-            desktop: ["/media/projects/creon/about.jpg"],
+            desktop: ["/media/projects/creon/about.webp"],
             mobile: [
               "/media/projects/creon/mobile/about-01.jpg",
               "/media/projects/creon/mobile/about-02.jpg",
@@ -687,7 +689,7 @@ const copy = {
           },
           {
             label: "Услуги и тендеры",
-            desktop: ["/media/projects/creon/services.jpg", "/media/projects/creon/tenderhub.jpg"],
+            desktop: ["/media/projects/creon/services.webp", "/media/projects/creon/tenderhub.webp"],
             mobile: [
               "/media/projects/creon/mobile/services-01.jpg",
               "/media/projects/creon/mobile/services-02.jpg",
@@ -772,7 +774,7 @@ const copy = {
         screens: [
           {
             label: "Дашборд",
-            desktop: ["/media/projects/credit-risk/dashboard.jpg"],
+            desktop: ["/media/projects/credit-risk/dashboard.webp"],
             mobile: ["/media/projects/credit-risk/mobile/dashboard-01.jpg", "/media/projects/credit-risk/mobile/dashboard-02.jpg", "/media/projects/credit-risk/mobile/dashboard-03.jpg", "/media/projects/credit-risk/mobile/dashboard-04.jpg", "/media/projects/credit-risk/mobile/dashboard-05.jpg", "/media/projects/credit-risk/mobile/dashboard-06.jpg", "/media/projects/credit-risk/mobile/dashboard-07.jpg", "/media/projects/credit-risk/mobile/dashboard-08.jpg"],
           },
         ],
@@ -802,6 +804,8 @@ const copy = {
     tagline: "Payments · queues · integrations · LLM pipelines",
     metaDescription: "Leon Snow — backend / full-stack developer: payments, queues, integrations and LLM pipelines. Case studies, stack and contact.",
     aboutDescription: "Backend-leaning full-stack developer with 5 years of experience. LAQUE on NestJS + Next.js, Nodefy with queues and billing. Open to remote roles.",
+    projectsDescription: "Client work and own products by Leon Snow: LAQUE, Nodefy, UGK Granite, payments, queues and AI tools. Cases, stack and screenshots.",
+    contactDescription: "Contact Leon Snow on Telegram or GitHub. This site is the calling card and resume: open to remote backend and full-stack roles.",
     headline: "I ship working products and automate the busywork.",
     bio: "Backend-leaning full-stack developer with 5 years in development. Recent work: the LAQUE store on NestJS + Next.js and the Nodefy AI platform with generation queues and billing. On the side I build my own AI tools: a job application bot on a local LLM and a production line for an AI cartoon series.",
     openTo: "Open to remote backend / full-stack roles",
@@ -1047,7 +1051,7 @@ const copy = {
         screens: [
           {
             label: "Home",
-            desktop: ["/media/projects/laque/home.jpg"],
+            desktop: ["/media/projects/laque/home.webp"],
             mobile: [
               "/media/projects/laque/mobile/home-01.jpg",
               "/media/projects/laque/mobile/home-02.jpg",
@@ -1061,7 +1065,7 @@ const copy = {
           },
           {
             label: "Catalog",
-            desktop: ["/media/projects/laque/catalog.jpg"],
+            desktop: ["/media/projects/laque/catalog.webp"],
             mobile: [
               "/media/projects/laque/mobile/catalog-01.jpg",
               "/media/projects/laque/mobile/catalog-02.jpg",
@@ -1080,7 +1084,7 @@ const copy = {
           },
           {
             label: "Product",
-            desktop: ["/media/projects/laque/product.jpg"],
+            desktop: ["/media/projects/laque/product.webp"],
             mobile: [
               "/media/projects/laque/mobile/product-01.jpg",
               "/media/projects/laque/mobile/product-02.jpg",
@@ -1094,7 +1098,7 @@ const copy = {
           },
           {
             label: "Brands and delivery",
-            desktop: ["/media/projects/laque/brands.jpg", "/media/projects/laque/delivery.jpg"],
+            desktop: ["/media/projects/laque/brands.webp", "/media/projects/laque/delivery.webp"],
             mobile: [
               "/media/projects/laque/mobile/brands-01.jpg",
               "/media/projects/laque/mobile/brands-02.jpg",
@@ -1161,7 +1165,7 @@ const copy = {
           },
           {
             label: "Landing",
-            desktop: ["/media/projects/nodefy/landing.jpg"],
+            desktop: ["/media/projects/nodefy/landing.webp"],
             mobile: [
               "/media/projects/nodefy/mobile/landing-01.jpg",
               "/media/projects/nodefy/mobile/landing-02.jpg",
@@ -1208,7 +1212,7 @@ const copy = {
         screens: [
           {
             label: "Home",
-            desktop: ["/media/projects/granit/home-full.jpg"],
+            desktop: ["/media/projects/granit/home-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/home-01.jpg",
               "/media/projects/granit/mobile/home-02.jpg",
@@ -1227,7 +1231,7 @@ const copy = {
           },
           {
             label: "Catalog",
-            desktop: ["/media/projects/granit/catalog-full.jpg"],
+            desktop: ["/media/projects/granit/catalog-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/catalog-01.jpg",
               "/media/projects/granit/mobile/catalog-02.jpg",
@@ -1248,7 +1252,7 @@ const copy = {
           },
           {
             label: "Product",
-            desktop: ["/media/projects/granit/product-full.jpg"],
+            desktop: ["/media/projects/granit/product-full.webp"],
             mobile: [
               "/media/projects/granit/mobile/product-01.jpg",
               "/media/projects/granit/mobile/product-02.jpg",
@@ -1264,11 +1268,11 @@ const copy = {
           },
           {
             label: "Deposits",
-            desktop: ["/media/projects/granit/deposits.jpg", "/media/projects/granit/deposit.jpg"],
+            desktop: ["/media/projects/granit/deposits.webp", "/media/projects/granit/deposit.webp"],
           },
           {
             label: "Order and partners",
-            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.jpg", "/media/projects/granit/delivery.jpg", "/media/projects/granit/contacts.jpg"],
+            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.webp", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
           },
           {
             label: "Admin",
@@ -1276,7 +1280,7 @@ const copy = {
           },
           {
             label: "Figma",
-            desktop: ["/media/projects/granit/figma-home.png", "/media/projects/granit/figma-catalog.png", "/media/projects/granit/figma-solutions.png"],
+            desktop: ["/media/projects/granit/figma-home.webp", "/media/projects/granit/figma-catalog.png", "/media/projects/granit/figma-solutions.png"],
           },
         ],
       },
@@ -1305,7 +1309,7 @@ const copy = {
         screens: [
           {
             label: "Agency site",
-            desktop: ["/media/projects/pchelka-crm/showcase.jpg"],
+            desktop: ["/media/projects/pchelka-crm/showcase.webp"],
             mobile: [
               "/media/projects/pchelka-crm/mobile/showcase-01.jpg",
               "/media/projects/pchelka-crm/mobile/showcase-02.jpg",
@@ -1416,7 +1420,7 @@ const copy = {
         screens: [
           {
             label: "Home",
-            desktop: ["/media/projects/creon/home.jpg"],
+            desktop: ["/media/projects/creon/home.webp"],
             mobile: [
               "/media/projects/creon/mobile/home-01.jpg",
               "/media/projects/creon/mobile/home-02.jpg",
@@ -1428,7 +1432,7 @@ const copy = {
           },
           {
             label: "About",
-            desktop: ["/media/projects/creon/about.jpg"],
+            desktop: ["/media/projects/creon/about.webp"],
             mobile: [
               "/media/projects/creon/mobile/about-01.jpg",
               "/media/projects/creon/mobile/about-02.jpg",
@@ -1444,7 +1448,7 @@ const copy = {
           },
           {
             label: "Services and tenders",
-            desktop: ["/media/projects/creon/services.jpg", "/media/projects/creon/tenderhub.jpg"],
+            desktop: ["/media/projects/creon/services.webp", "/media/projects/creon/tenderhub.webp"],
             mobile: [
               "/media/projects/creon/mobile/services-01.jpg",
               "/media/projects/creon/mobile/services-02.jpg",
@@ -1529,7 +1533,7 @@ const copy = {
         screens: [
           {
             label: "Dashboard",
-            desktop: ["/media/projects/credit-risk/dashboard.jpg"],
+            desktop: ["/media/projects/credit-risk/dashboard.webp"],
             mobile: ["/media/projects/credit-risk/mobile/dashboard-01.jpg", "/media/projects/credit-risk/mobile/dashboard-02.jpg", "/media/projects/credit-risk/mobile/dashboard-03.jpg", "/media/projects/credit-risk/mobile/dashboard-04.jpg", "/media/projects/credit-risk/mobile/dashboard-05.jpg", "/media/projects/credit-risk/mobile/dashboard-06.jpg", "/media/projects/credit-risk/mobile/dashboard-07.jpg", "/media/projects/credit-risk/mobile/dashboard-08.jpg"],
           },
         ],
@@ -1566,6 +1570,8 @@ export function getSite(locale: Locale) {
     tagline: t.tagline,
     metaDescription: t.metaDescription,
     aboutDescription: t.aboutDescription,
+    projectsDescription: t.projectsDescription,
+    contactDescription: t.contactDescription,
     headline: t.headline,
     bio: t.bio,
     openTo: t.openTo,

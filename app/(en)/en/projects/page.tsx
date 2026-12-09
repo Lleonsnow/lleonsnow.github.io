@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   locale: "en",
   path: "/projects",
   title: site.ui.projects,
-  description: site.ui.projectsLead,
+  description: site.projectsDescription,
 });
 
 export default function EnProjectsPage() {
