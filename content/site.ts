@@ -792,15 +792,6 @@ const copy = {
         blurb: "Личный сайт + CMS",
         stack: "Nuxt 3, Django, PostgreSQL",
         url: "https://github.com/Lleonsnow/girl",
-        screens: [
-          { label: "Главная", desktop: ["/media/projects/girl/home.jpg"] },
-          { label: "Фото", desktop: ["/media/projects/girl/photos.jpg"] },
-          { label: "Контакты", desktop: ["/media/projects/girl/contacts.jpg"] },
-          {
-            label: "Админка",
-            desktop: ["/media/projects/girl/admin.jpg", "/media/projects/girl/admin-media.jpg", "/media/projects/girl/admin-edit.jpg"],
-          },
-        ],
       },
     ],
   },
@@ -1556,15 +1547,6 @@ const copy = {
         blurb: "Personal site + CMS",
         stack: "Nuxt 3, Django, PostgreSQL",
         url: "https://github.com/Lleonsnow/girl",
-        screens: [
-          { label: "Home", desktop: ["/media/projects/girl/home.jpg"] },
-          { label: "Photos", desktop: ["/media/projects/girl/photos.jpg"] },
-          { label: "Contacts", desktop: ["/media/projects/girl/contacts.jpg"] },
-          {
-            label: "Admin",
-            desktop: ["/media/projects/girl/admin.jpg", "/media/projects/girl/admin-media.jpg", "/media/projects/girl/admin-edit.jpg"],
-          },
-        ],
       },
     ],
   },
