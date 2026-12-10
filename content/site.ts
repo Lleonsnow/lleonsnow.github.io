@@ -512,8 +512,8 @@ const copy = {
             desktop: ["/media/projects/granit/deposits.webp", "/media/projects/granit/deposit.webp"],
           },
           {
-            label: "Заказ и партнёрам",
-            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.webp", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
+            label: "Заказ и контакты",
+            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
           },
           {
             label: "Админка",
@@ -1271,8 +1271,8 @@ const copy = {
             desktop: ["/media/projects/granit/deposits.webp", "/media/projects/granit/deposit.webp"],
           },
           {
-            label: "Order and partners",
-            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/partners.webp", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
+            label: "Order and contacts",
+            desktop: ["/media/projects/granit/order.png", "/media/projects/granit/delivery.webp", "/media/projects/granit/contacts.webp"],
           },
           {
             label: "Admin",
