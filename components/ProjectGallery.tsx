@@ -28,7 +28,6 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
   const [openAt, setOpenAt] = useState<number | null>(null);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [mounted, setMounted] = useState(false);
   const dragRef = useRef<{
     pointerId: number;
     x: number;
@@ -36,10 +35,6 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
     ox: number;
     oy: number;
   } | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const resetView = useCallback(() => {
     setScale(1);
@@ -182,7 +177,7 @@ export function ProjectGallery({ images, label, note, variant = "strip" }: Props
   if (images.length === 0) return null;
 
   const overlay =
-    openAt !== null && mounted
+    openAt !== null
       ? createPortal(
           <div
             className={styles.overlay}
