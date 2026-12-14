@@ -20,7 +20,7 @@ export function ScrollTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  if (pathname === "/contact" || pathname === "/en/contact") {
+  if (/^(\/en)?\/contact\/?$/.test(pathname)) {
     return null;
   }
 
