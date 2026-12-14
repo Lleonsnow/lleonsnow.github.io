@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, absUrl } from "@/lib/seo";
+import { absUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const paths = ["/", "/about", "/projects", "/contact"] as const;
+const paths = ["/", "/about", "/services", "/projects", "/contact"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-09T00:00:00.000Z");
+  const now = new Date();
   return paths.flatMap((path) => {
     const ru = path === "/" ? "/" : path;
     const en = path === "/" ? "/en" : "/en" + path;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AiCases } from "@/components/AiCases";
+import { ServiceList } from "@/components/ServiceList";
 import { ScrambleText } from "@/components/ScrambleText";
 import { getSite } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
@@ -18,21 +19,33 @@ export function HomeView({ locale }: { locale: Locale }) {
         </h1>
         <p className={styles.tagline}>{site.tagline}</p>
         <div className={styles.cta + " ctaTarget"}>
-          <Link
-            className={styles.primary}
-            href={localizedPath(locale, "/contact")}
-          >
-            {site.ui.ctaContact}
-          </Link>
           <a
-            className={styles.secondary}
-            href={site.github.url}
+            className={styles.primary}
+            href={site.telegram.url}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {site.ui.ctaGithub}
+            {site.ui.ctaContact}
           </a>
+          <Link
+            className={styles.secondary}
+            href={localizedPath(locale, "/services")}
+          >
+            {site.ui.ctaServices}
+          </Link>
         </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="services-heading">
+        <h2 id="services-heading" className={styles.sectionTitle}>
+          {site.ui.services}
+        </h2>
+        <ServiceList locale={locale} compact />
+        <p className={styles.moreLink}>
+          <Link href={localizedPath(locale, "/services")}>
+            {site.ui.ctaServices}
+          </Link>
+        </p>
       </section>
 
       <section className={styles.section} aria-labelledby="cases-heading">

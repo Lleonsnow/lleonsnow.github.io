@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import styles from "./ProjectList.module.css";
 
 type Project = {
+  id?: string;
   name: string;
   blurb: string;
   stack?: string;
@@ -42,6 +43,7 @@ export function ProjectList({
       {projects.map((project) => (
         <li
           key={project.name}
+          id={project.id}
           className={[styles.item, stageLabels && project.screens?.length && styles.wide]
             .filter(Boolean)
             .join(" ")}

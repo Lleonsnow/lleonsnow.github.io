@@ -8,6 +8,7 @@
 }
 
 .item {
+  scroll-margin-top: 6rem;
   padding-bottom: 1.75rem;
   border-bottom: 1px solid color-mix(in srgb, var(--highlight) 80%, transparent);
 }

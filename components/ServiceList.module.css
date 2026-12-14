@@ -1,0 +1,47 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: 2.25rem 2.5rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--highlight) 80%, transparent);
+  transition: border-color 0.25s ease;
+  scroll-margin-top: 6rem;
+}
+
+.item:hover {
+  border-left-color: var(--accent);
+}
+
+.name {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.text {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.points {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  font-size: 0.98rem;
+}
+
+.points li::marker {
+  color: var(--accent);
+}
+
+.case {
+  margin: auto 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
