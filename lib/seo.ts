@@ -48,7 +48,7 @@ export function buildPageMetadata(input: {
     description: input.description,
     alternates,
     openGraph: {
-      type: isHome ? "website" : "profile",
+      type: input.path === "/about" ? "profile" : "website",
       locale: input.locale === "en" ? "en_US" : "ru_RU",
       url: alternates.canonical,
       siteName: SITE_NAME,
