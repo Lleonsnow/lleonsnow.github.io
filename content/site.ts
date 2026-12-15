@@ -234,109 +234,6 @@ const copy = {
     ],
     cases: [
       {
-        id: "bot",
-        kicker: "Свой проект · 2026",
-        name: "Бот откликов",
-        blurb:
-          "Ищет вакансии на четырёх площадках, пишет письмо под каждую и ведёт переписку с работодателями.",
-        lead: "Написал его для собственного поиска работы. Бот читает вакансию целиком, сверяет её с моим опытом и пишет письмо только из того, что я делал на самом деле. Модель локальная, поэтому тексты вакансий и мои данные никуда не уходят.",
-        metrics: [
-          { value: 4, label: "площадки: hh.ru, Хабр Карьера, Wellfound, Telegram" },
-          { value: 6, label: "типов сообщений различает в чатах" },
-          { value: 10, prefix: "≈", label: "тыс. строк TypeScript" },
-          { value: 85, label: "тестов на Vitest" },
-        ],
-        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
-        visual: "terminal",
-        lines: [
-          "$ npm run scan",
-          "hh.ru · Хабр Карьера · Wellfound · Telegram-каналы",
-          "найдено 47 новых вакансий",
-          "− hard rules: 19 не подошли по стеку, формату, региону",
-          "LLM-оценка: из 28 подходят 11",
-          "резюме fullstack → письмо → линтер → ревизия",
-          "− факт-чек: 1 фраза без подтверждения, удалена",
-          "анкета: 6 полей, стаж посчитан кодом",
-          "✓ отправлено 11 · отчёт sent-2026-12-07.md",
-          "observer: приглашение на созвон → передал Леону",
-        ],
-        points: [
-          {
-            title: "Факт-чек письма",
-            text: "Модель помечает фразы, которые не подтверждаются моим профилем, а код их вырезает. Список того, что мне нельзя приписывать, лежит в конфиге и попадает в каждый промпт.",
-          },
-          {
-            title: "Линтер стиля и ревизии",
-            text: "Шаблонные фразы, длина, привязка к тексту вакансии. Новая версия письма принимается, только если она лучше старой.",
-          },
-          {
-            title: "Защита от prompt injection",
-            text: "В вакансиях встречаются инструкции для нейросетей и кодовые слова. Промпт и код отделяют данные от команд.",
-          },
-          {
-            title: "Переписка с работодателями",
-            text: "Классификатор отличает вопрос, тестовое, приглашение, отказ и оффер. Тестовые и приглашения бот передаёт мне, на типовые вопросы отвечает сам и перед отправкой перечитывает чат.",
-          },
-          {
-            title: "LLM на 8 ГБ видеопамяти",
-            text: "Gemma 4 26B MoE в 4-битном кванте через llama.cpp, контекст 32k. Часть экспертов модели работает на CPU, чтобы влез длинный промпт с профилем.",
-          },
-          {
-            title: "Без дублей и без сюрпризов",
-            text: "Если интерфейс hh падает после клика, бот сначала проверяет, не ушёл ли отклик. По умолчанию всё запускается в dry-run, каждый отправленный отклик попадает в отчёт.",
-          },
-        ],
-        note: "Репозиторий закрыт: в нём личные данные и настройки аккаунтов.",
-      },
-      {
-        id: "factory",
-        kicker: "Свой проект · 2026",
-        name: "Контент-фабрика",
-        blurb:
-          "AI-мультсериал от сценария до публикации на шести площадках.",
-        lead: "Собрал конвейер, который превращает сценарий в готовую серию: кадры, видео сцен, озвучка, монтаж, субтитры. В основе своя сборка node-редактора генеративных графов, ноды монтажа и замены реплик я дописал сам. Готовые серии публикую и веду каналы на YouTube, Instagram, Telegram, VK, VK Видео и Rutube.",
-        metrics: [
-          { value: 6, label: "сериалов в работе" },
-          { value: 150, prefix: "≈", label: "сцен в 30 сценариях" },
-          { value: 25, prefix: "≈", label: "готовых серий" },
-          { value: 14.5, prefix: "$", decimals: 1, label: "себестоимость серии" },
-        ],
-        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
-        visual: "graph",
-        lines: [
-          "Сценарий|сцены, реплики, промпты",
-          "Кадры|Nano Banana · Flux",
-          "Видео сцен|Seedance 480p → 720p",
-          "Голос|ElevenLabs · Qwen3-TTS",
-          "Монтаж|своя нода на ffmpeg",
-          "Субтитры|demucs + faster-whisper",
-          "6 площадок|YouTube · Telegram · VK · …",
-        ],
-        points: [
-          {
-            title: "Свои ноды",
-            text: "«Монтаж» склеивает до 16 клипов и дорожек с переходами и выравниванием громкости, в 9:16 и 16:9. «Замена реплики» переозвучивает одну фразу локальным TTS без перегенерации сцены.",
-          },
-          {
-            title: "Экономика серии",
-            text: "Черновик в 480p, финал в 720p, около $14,5 за серию. Стоимость генерации считается до запуска, по длительности клипа.",
-          },
-          {
-            title: "Автосубтитры",
-            text: "demucs отделяет голос от музыки, faster-whisper расшифровывает. YouTube получает .srt, остальные площадки получают видео с вшитыми субтитрами.",
-          },
-          {
-            title: "Ведение каналов",
-            text: "Под каждую площадку свои описания, лимиты и теги. В Telegram рубрики по дням и полуавтоматический постинг: бот готовит пост, я подтверждаю кнопкой.",
-          },
-          {
-            title: "Посевы у блогеров",
-            text: "Отбираю нано- и микроканалы по вовлечённости, а не по числу подписчиков. Отдельный промокод на каждый канал и трекер переговоров от первого письма до регистраций и оплат.",
-          },
-        ],
-        note: "Платформа и сценарии в закрытом репозитории.",
-      },
-      {
         id: "audiobook",
         kicker: "Свой проект · 2026",
         name: "Аудиокниги из текста",
@@ -398,6 +295,109 @@ const copy = {
           },
         ],
         note: "Код в закрытом репозитории. Пример выше озвучен этим конвейером.",
+      },
+      {
+        id: "factory",
+        kicker: "Свой проект · 2026",
+        name: "Контент-фабрика",
+        blurb:
+          "AI-мультсериал от сценария до публикации на шести площадках.",
+        lead: "Собрал конвейер, который превращает сценарий в готовую серию: кадры, видео сцен, озвучка, монтаж, субтитры. В основе своя сборка node-редактора генеративных графов, ноды монтажа и замены реплик я дописал сам. Готовые серии публикую и веду каналы на YouTube, Instagram, Telegram, VK, VK Видео и Rutube.",
+        metrics: [
+          { value: 6, label: "сериалов в работе" },
+          { value: 150, prefix: "≈", label: "сцен в 30 сценариях" },
+          { value: 25, prefix: "≈", label: "готовых серий" },
+          { value: 14.5, prefix: "$", decimals: 1, label: "себестоимость серии" },
+        ],
+        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
+        visual: "graph",
+        lines: [
+          "Сценарий|сцены, реплики, промпты",
+          "Кадры|Nano Banana · Flux",
+          "Видео сцен|Seedance 480p → 720p",
+          "Голос|ElevenLabs · Qwen3-TTS",
+          "Монтаж|своя нода на ffmpeg",
+          "Субтитры|demucs + faster-whisper",
+          "6 площадок|YouTube · Telegram · VK · …",
+        ],
+        points: [
+          {
+            title: "Свои ноды",
+            text: "«Монтаж» склеивает до 16 клипов и дорожек с переходами и выравниванием громкости, в 9:16 и 16:9. «Замена реплики» переозвучивает одну фразу локальным TTS без перегенерации сцены.",
+          },
+          {
+            title: "Экономика серии",
+            text: "Черновик в 480p, финал в 720p, около $14,5 за серию. Стоимость генерации считается до запуска, по длительности клипа.",
+          },
+          {
+            title: "Автосубтитры",
+            text: "demucs отделяет голос от музыки, faster-whisper расшифровывает. YouTube получает .srt, остальные площадки получают видео с вшитыми субтитрами.",
+          },
+          {
+            title: "Ведение каналов",
+            text: "Под каждую площадку свои описания, лимиты и теги. В Telegram рубрики по дням и полуавтоматический постинг: бот готовит пост, я подтверждаю кнопкой.",
+          },
+          {
+            title: "Посевы у блогеров",
+            text: "Отбираю нано- и микроканалы по вовлечённости, а не по числу подписчиков. Отдельный промокод на каждый канал и трекер переговоров от первого письма до регистраций и оплат.",
+          },
+        ],
+        note: "Платформа и сценарии в закрытом репозитории.",
+      },
+      {
+        id: "bot",
+        kicker: "Свой проект · 2026",
+        name: "Бот откликов",
+        blurb:
+          "Ищет вакансии на четырёх площадках, пишет письмо под каждую и ведёт переписку с работодателями.",
+        lead: "Написал его для собственного поиска работы. Бот читает вакансию целиком, сверяет её с моим опытом и пишет письмо только из того, что я делал на самом деле. Модель локальная, поэтому тексты вакансий и мои данные никуда не уходят.",
+        metrics: [
+          { value: 4, label: "площадки: hh.ru, Хабр Карьера, Wellfound, Telegram" },
+          { value: 6, label: "типов сообщений различает в чатах" },
+          { value: 10, prefix: "≈", label: "тыс. строк TypeScript" },
+          { value: 85, label: "тестов на Vitest" },
+        ],
+        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
+        visual: "terminal",
+        lines: [
+          "$ npm run scan",
+          "hh.ru · Хабр Карьера · Wellfound · Telegram-каналы",
+          "найдено 47 новых вакансий",
+          "− hard rules: 19 не подошли по стеку, формату, региону",
+          "LLM-оценка: из 28 подходят 11",
+          "резюме fullstack → письмо → линтер → ревизия",
+          "− факт-чек: 1 фраза без подтверждения, удалена",
+          "анкета: 6 полей, стаж посчитан кодом",
+          "✓ отправлено 11 · отчёт sent-2026-12-07.md",
+          "observer: приглашение на созвон → передал Леону",
+        ],
+        points: [
+          {
+            title: "Факт-чек письма",
+            text: "Модель помечает фразы, которые не подтверждаются моим профилем, а код их вырезает. Список того, что мне нельзя приписывать, лежит в конфиге и попадает в каждый промпт.",
+          },
+          {
+            title: "Линтер стиля и ревизии",
+            text: "Шаблонные фразы, длина, привязка к тексту вакансии. Новая версия письма принимается, только если она лучше старой.",
+          },
+          {
+            title: "Защита от prompt injection",
+            text: "В вакансиях встречаются инструкции для нейросетей и кодовые слова. Промпт и код отделяют данные от команд.",
+          },
+          {
+            title: "Переписка с работодателями",
+            text: "Классификатор отличает вопрос, тестовое, приглашение, отказ и оффер. Тестовые и приглашения бот передаёт мне, на типовые вопросы отвечает сам и перед отправкой перечитывает чат.",
+          },
+          {
+            title: "LLM на 8 ГБ видеопамяти",
+            text: "Gemma 4 26B MoE в 4-битном кванте через llama.cpp, контекст 32k. Часть экспертов модели работает на CPU, чтобы влез длинный промпт с профилем.",
+          },
+          {
+            title: "Без дублей и без сюрпризов",
+            text: "Если интерфейс hh падает после клика, бот сначала проверяет, не ушёл ли отклик. По умолчанию всё запускается в dry-run, каждый отправленный отклик попадает в отчёт.",
+          },
+        ],
+        note: "Репозиторий закрыт: в нём личные данные и настройки аккаунтов.",
       },
     ],
     featured: [
@@ -1122,108 +1122,6 @@ const copy = {
     ],
     cases: [
       {
-        id: "bot",
-        kicker: "Own project · 2026",
-        name: "Job application bot",
-        blurb:
-          "Finds vacancies on four platforms, writes a letter for each one and keeps up the conversation with employers.",
-        lead: "I wrote it for my own job search. The bot reads the whole vacancy, checks it against my experience and writes a letter only from things I have actually done. The model runs locally, so neither the vacancies nor my data leave my machine.",
-        metrics: [
-          { value: 4, label: "platforms: hh.ru, Habr Career, Wellfound, Telegram" },
-          { value: 6, label: "message types told apart in chats" },
-          { value: 10, prefix: "≈", label: "k lines of TypeScript" },
-          { value: 85, label: "Vitest tests" },
-        ],
-        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
-        visual: "terminal",
-        lines: [
-          "$ npm run scan",
-          "hh.ru · Habr Career · Wellfound · Telegram channels",
-          "47 new vacancies found",
-          "− hard rules: 19 rejected on stack, format, region",
-          "LLM score: 11 of 28 are a fit",
-          "fullstack resume → letter → linter → revision",
-          "− fact check: 1 unsupported sentence removed",
-          "questionnaire: 6 fields, experience computed in code",
-          "✓ 11 sent · report sent-2026-12-07.md",
-          "observer: call invitation → handed to Leon",
-        ],
-        points: [
-          {
-            title: "Letter fact check",
-            text: "The model flags sentences my profile does not back up, and code cuts them out. A list of things I must never claim lives in config and goes into every prompt.",
-          },
-          {
-            title: "Style linter and revisions",
-            text: "Stock phrases, length, ties to the vacancy text. A new draft is accepted only if it beats the previous one.",
-          },
-          {
-            title: "Prompt injection guard",
-            text: "Vacancies sometimes hide instructions for AI or code words. The prompt and the code keep data apart from commands.",
-          },
-          {
-            title: "Employer conversations",
-            text: "A classifier tells a question from a test task, an invitation, a rejection or an offer. Test tasks and invitations come to me; routine questions get an answer after the bot re-reads the chat.",
-          },
-          {
-            title: "An LLM on 8 GB of VRAM",
-            text: "Gemma 4 26B MoE in a 4-bit quant on llama.cpp with a 32k context. Some experts run on the CPU so the long profile prompt fits.",
-          },
-          {
-            title: "No duplicates, no surprises",
-            text: "If the hh UI fails after a click, the bot checks whether the application went through before retrying. Everything starts in dry-run, and every sent application lands in a report.",
-          },
-        ],
-        note: "The repository is private: it holds personal data and account settings.",
-      },
-      {
-        id: "factory",
-        kicker: "Own project · 2026",
-        name: "Content factory",
-        blurb: "An AI cartoon series from script to publishing on six platforms.",
-        lead: "I built a pipeline that turns a script into a finished episode: frames, scene videos, voices, editing, subtitles. It runs on my own build of a generative node editor; I wrote the editing and line-replacement nodes myself. I publish the episodes and run the channels on YouTube, Instagram, Telegram, VK, VK Video and Rutube.",
-        metrics: [
-          { value: 6, label: "series in progress" },
-          { value: 150, prefix: "≈", label: "scenes across 30 scripts" },
-          { value: 25, prefix: "≈", label: "finished episodes" },
-          { value: 14.5, prefix: "$", decimals: 1, label: "cost per episode" },
-        ],
-        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
-        visual: "graph",
-        lines: [
-          "Script|scenes, lines, prompts",
-          "Frames|Nano Banana · Flux",
-          "Scene video|Seedance 480p → 720p",
-          "Voice|ElevenLabs · Qwen3-TTS",
-          "Editing|custom ffmpeg node",
-          "Subtitles|demucs + faster-whisper",
-          "6 platforms|YouTube · Telegram · VK · …",
-        ],
-        points: [
-          {
-            title: "Custom nodes",
-            text: "“Montage” joins up to 16 clips and tracks with transitions and loudness normalization, in 9:16 and 16:9. “Line replace” re-voices one sentence with a local TTS without regenerating the scene.",
-          },
-          {
-            title: "Episode economics",
-            text: "Drafts in 480p, final in 720p, about $14.5 per episode. Generation cost is computed before the run, from clip duration.",
-          },
-          {
-            title: "Auto subtitles",
-            text: "demucs separates voice from music, faster-whisper transcribes. YouTube gets an .srt, other platforms get video with burned-in subtitles.",
-          },
-          {
-            title: "Running the channels",
-            text: "Each platform gets its own descriptions, limits and tags. Telegram has daily rubrics and semi-automatic posting: a bot drafts the post, I approve it with a button.",
-          },
-          {
-            title: "Influencer seeding",
-            text: "I pick nano and micro channels by engagement, not follower count. One promo code per channel and a deal tracker from first email to sign-ups and payments.",
-          },
-        ],
-        note: "The platform and scripts live in a private repository.",
-      },
-      {
         id: "audiobook",
         kicker: "Own project · 2026",
         name: "Audiobooks from text",
@@ -1285,6 +1183,108 @@ const copy = {
           },
         ],
         note: "The code is in a private repository. The sample above was narrated by this pipeline.",
+      },
+      {
+        id: "factory",
+        kicker: "Own project · 2026",
+        name: "Content factory",
+        blurb: "An AI cartoon series from script to publishing on six platforms.",
+        lead: "I built a pipeline that turns a script into a finished episode: frames, scene videos, voices, editing, subtitles. It runs on my own build of a generative node editor; I wrote the editing and line-replacement nodes myself. I publish the episodes and run the channels on YouTube, Instagram, Telegram, VK, VK Video and Rutube.",
+        metrics: [
+          { value: 6, label: "series in progress" },
+          { value: 150, prefix: "≈", label: "scenes across 30 scripts" },
+          { value: 25, prefix: "≈", label: "finished episodes" },
+          { value: 14.5, prefix: "$", decimals: 1, label: "cost per episode" },
+        ],
+        stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
+        visual: "graph",
+        lines: [
+          "Script|scenes, lines, prompts",
+          "Frames|Nano Banana · Flux",
+          "Scene video|Seedance 480p → 720p",
+          "Voice|ElevenLabs · Qwen3-TTS",
+          "Editing|custom ffmpeg node",
+          "Subtitles|demucs + faster-whisper",
+          "6 platforms|YouTube · Telegram · VK · …",
+        ],
+        points: [
+          {
+            title: "Custom nodes",
+            text: "“Montage” joins up to 16 clips and tracks with transitions and loudness normalization, in 9:16 and 16:9. “Line replace” re-voices one sentence with a local TTS without regenerating the scene.",
+          },
+          {
+            title: "Episode economics",
+            text: "Drafts in 480p, final in 720p, about $14.5 per episode. Generation cost is computed before the run, from clip duration.",
+          },
+          {
+            title: "Auto subtitles",
+            text: "demucs separates voice from music, faster-whisper transcribes. YouTube gets an .srt, other platforms get video with burned-in subtitles.",
+          },
+          {
+            title: "Running the channels",
+            text: "Each platform gets its own descriptions, limits and tags. Telegram has daily rubrics and semi-automatic posting: a bot drafts the post, I approve it with a button.",
+          },
+          {
+            title: "Influencer seeding",
+            text: "I pick nano and micro channels by engagement, not follower count. One promo code per channel and a deal tracker from first email to sign-ups and payments.",
+          },
+        ],
+        note: "The platform and scripts live in a private repository.",
+      },
+      {
+        id: "bot",
+        kicker: "Own project · 2026",
+        name: "Job application bot",
+        blurb:
+          "Finds vacancies on four platforms, writes a letter for each one and keeps up the conversation with employers.",
+        lead: "I wrote it for my own job search. The bot reads the whole vacancy, checks it against my experience and writes a letter only from things I have actually done. The model runs locally, so neither the vacancies nor my data leave my machine.",
+        metrics: [
+          { value: 4, label: "platforms: hh.ru, Habr Career, Wellfound, Telegram" },
+          { value: 6, label: "message types told apart in chats" },
+          { value: 10, prefix: "≈", label: "k lines of TypeScript" },
+          { value: 85, label: "Vitest tests" },
+        ],
+        stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
+        visual: "terminal",
+        lines: [
+          "$ npm run scan",
+          "hh.ru · Habr Career · Wellfound · Telegram channels",
+          "47 new vacancies found",
+          "− hard rules: 19 rejected on stack, format, region",
+          "LLM score: 11 of 28 are a fit",
+          "fullstack resume → letter → linter → revision",
+          "− fact check: 1 unsupported sentence removed",
+          "questionnaire: 6 fields, experience computed in code",
+          "✓ 11 sent · report sent-2026-12-07.md",
+          "observer: call invitation → handed to Leon",
+        ],
+        points: [
+          {
+            title: "Letter fact check",
+            text: "The model flags sentences my profile does not back up, and code cuts them out. A list of things I must never claim lives in config and goes into every prompt.",
+          },
+          {
+            title: "Style linter and revisions",
+            text: "Stock phrases, length, ties to the vacancy text. A new draft is accepted only if it beats the previous one.",
+          },
+          {
+            title: "Prompt injection guard",
+            text: "Vacancies sometimes hide instructions for AI or code words. The prompt and the code keep data apart from commands.",
+          },
+          {
+            title: "Employer conversations",
+            text: "A classifier tells a question from a test task, an invitation, a rejection or an offer. Test tasks and invitations come to me; routine questions get an answer after the bot re-reads the chat.",
+          },
+          {
+            title: "An LLM on 8 GB of VRAM",
+            text: "Gemma 4 26B MoE in a 4-bit quant on llama.cpp with a 32k context. Some experts run on the CPU so the long profile prompt fits.",
+          },
+          {
+            title: "No duplicates, no surprises",
+            text: "If the hh UI fails after a click, the bot checks whether the application went through before retrying. Everything starts in dry-run, and every sent application lands in a report.",
+          },
+        ],
+        note: "The repository is private: it holds personal data and account settings.",
       },
     ],
     featured: [
