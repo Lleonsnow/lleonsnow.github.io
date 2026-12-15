@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./AiCases.module.css";
 
 type Props = {
+  title?: string;
   lines: readonly string[];
   caption: string;
   replayLabel: string;
@@ -19,7 +20,7 @@ function tone(line: string) {
   return "";
 }
 
-export function BotTerminal({ lines, caption, replayLabel }: Props) {
+export function BotTerminal({ title = "ai-job-apply", lines, caption, replayLabel }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
   const [pos, setPos] = useState({ line: lines.length, char: 0 });
@@ -78,7 +79,7 @@ export function BotTerminal({ lines, caption, replayLabel }: Props) {
           <span />
           <span />
         </span>
-        <span className={styles.termTitle}>ai-job-apply · {caption}</span>
+        <span className={styles.termTitle}>{title} · {caption}</span>
         <button type="button" className={styles.replay} onClick={run}>
           ↻ {replayLabel}
         </button>

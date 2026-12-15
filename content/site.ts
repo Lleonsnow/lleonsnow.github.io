@@ -37,6 +37,12 @@ const shared = {
   stack,
 } as const;
 
+const audiobookSample = {
+  src: "/media/projects/audiobook/kashtanka.mp3",
+  length: 32,
+  peaks: [1.0, 0.81, 0.51, 0.48, 0.46, 0.39, 0.08, 0.79, 0.85, 0.65, 0.32, 0.69, 0.62, 0.49, 0.5, 0.39, 0.4, 0.82, 0.75, 0.33, 0.26, 0.63, 0.52, 0.76, 0.14, 0.58, 0.61, 0.73, 0.78, 0.54, 0.53, 0.11, 0.94, 0.55, 0.47, 0.3, 0.41, 0.54, 0.41, 0.83, 0.74, 0.08, 0.76, 0.63, 0.57, 0.58, 0.58, 0.69, 0.39, 0.5, 0.36, 0.19, 1.0, 0.61, 0.71, 0.3],
+} as const;
+
 const copy = {
   ru: {
     role: "Backend · Full-stack · AI-автоматизация",
@@ -329,6 +335,69 @@ const copy = {
           },
         ],
         note: "Платформа и сценарии в закрытом репозитории.",
+      },
+      {
+        id: "audiobook",
+        kicker: "Свой проект · 2026",
+        name: "Аудиокниги из текста",
+        blurb:
+          "Озвучивает книги из txt, fb2 и epub клонированным голосом, локально, без облачных сервисов.",
+        lead: "Сделал, чтобы слушать книги. Модель XTTS v2 повторяет голос по короткому образцу и работает локально, так что текст книги никуда не уходит. Главное в проекте не сам синтез, а всё вокруг него: модель пропускает слова, бормочет после фразы и путает ударения, и каждую такую ошибку пришлось ловить кодом.",
+        metrics: [
+          { value: 21, prefix: "≈", label: "ч аудио в двух озвученных книгах" },
+          { value: 8.3, prefix: "≈", decimals: 1, label: "тыс. фрагментов, каждый сразу сохраняется на диск" },
+          { value: 182, label: "символа: лимит модели, под который режется текст" },
+          { value: 3, label: "попытки на фрагмент, если проверка нашла ошибку" },
+        ],
+        stack: "Python · PyTorch · Coqui XTTS v2 · GigaAM (ONNX) · ruaccent · ffmpeg",
+        visual: "terminal",
+        terminalTitle: "audiobook-xtts",
+        lines: [
+          "$ audiobook-xtts generate --book morskoy-volk --voice narrator",
+          "нарезка: 4755 фрагментов · паузы 150 / 350 / 750 мс",
+          "ё расставлена · знаки ударения убраны: XTTS их не знает",
+          "[002/00051] Трудно при таких обстоятельствах сохранять достоинство.",
+          "  ASR: «…сохранять достоинство тай»",
+          "− лишний слог «тай» после фразы, срез на 3,64 с",
+          "✓ повторная проверка пройдена",
+          "[002/00057] Волк Ларсен с презрительной гримасой отпустил руку.",
+          "  ASR: «…отпустил руку Конта»",
+          "− лишний слог «Конта», срез на 3,72 с",
+          "✓ текст совпал, фрагмент принят",
+          "глава 002 склеена → chapters/002.wav",
+          "под подозрением: 0 · готово",
+        ],
+        audio: {
+          ...audiobookSample,
+          title: "А. П. Чехов, «Каштанка»",
+          meta: "начало рассказа",
+          play: "Слушать",
+          pause: "Пауза",
+          seek: "Перемотка",
+        },
+        points: [
+          {
+            title: "Проверка распознаванием",
+            text: "Каждый фрагмент распознаёт модель GigaAM и сверяет с текстом по словам. Если слова пропали, фрагмент синтезируется заново, и из попыток остаётся лучшая.",
+          },
+          {
+            title: "Обрезка бормотания",
+            text: "После фразы XTTS иногда договаривает лишний слог или замолкает и выдаёт короткий звук. Слог находится по времени слов из распознавания, оторванный звук — по длинной паузе перед ним. Обрезка принимается, только если повторная проверка прошла.",
+          },
+          {
+            title: "Нарезка под модель",
+            text: "Текст делится по абзацам и предложениям, длинные фразы — на равные части, слишком короткие куски склеиваются с соседями. Между предложениями и абзацами стоят паузы разной длины.",
+          },
+          {
+            title: "Ударения и ё",
+            text: "Выяснил, что знак ударения модель не знает и заменяет неизвестным токеном, отсюда «съеденные» слоги. Теперь знаки убираются, а букву ё расставляет ruaccent.",
+          },
+          {
+            title: "Продолжение после сбоя",
+            text: "Состояние лежит в state.json: при нехватке видеопамяти готовые фрагменты не теряются. Если нарезка изменилась, старая работа не смешается с новой.",
+          },
+        ],
+        note: "Код в закрытом репозитории. Пример выше озвучен этим конвейером.",
       },
     ],
     featured: [
@@ -1153,6 +1222,69 @@ const copy = {
           },
         ],
         note: "The platform and scripts live in a private repository.",
+      },
+      {
+        id: "audiobook",
+        kicker: "Own project · 2026",
+        name: "Audiobooks from text",
+        blurb:
+          "Narrates txt, fb2 and epub books in a cloned voice, locally, with no cloud services.",
+        lead: "I built it to listen to books. XTTS v2 clones a voice from a short sample and runs locally, so the book text never leaves the machine. The hard part is not the synthesis but everything around it: the model skips words, mumbles after a sentence and gets stress wrong, and each of those errors had to be caught in code.",
+        metrics: [
+          { value: 21, prefix: "≈", label: "hours of audio across two narrated books" },
+          { value: 8.3, prefix: "≈", decimals: 1, label: "thousand chunks, each saved to disk right away" },
+          { value: 182, label: "characters: the model limit the text is cut to" },
+          { value: 3, label: "attempts per chunk when the check finds an error" },
+        ],
+        stack: "Python · PyTorch · Coqui XTTS v2 · GigaAM (ONNX) · ruaccent · ffmpeg",
+        visual: "terminal",
+        terminalTitle: "audiobook-xtts",
+        lines: [
+          "$ audiobook-xtts generate --book morskoy-volk --voice narrator",
+          "chunking: 4755 chunks · pauses 150 / 350 / 750 ms",
+          "ё restored · stress marks removed: XTTS does not know them",
+          "[002/00051] Трудно при таких обстоятельствах сохранять достоинство.",
+          "  ASR: «…сохранять достоинство тай»",
+          "− extra syllable «тай» after the sentence, cut at 3.64 s",
+          "✓ re-check passed",
+          "[002/00057] Волк Ларсен с презрительной гримасой отпустил руку.",
+          "  ASR: «…отпустил руку Конта»",
+          "− extra syllable «Конта», cut at 3.72 s",
+          "✓ text matches, chunk accepted",
+          "chapter 002 merged → chapters/002.wav",
+          "flagged: 0 · done",
+        ],
+        audio: {
+          ...audiobookSample,
+          title: "Anton Chekhov, “Kashtanka”",
+          meta: "opening, in Russian",
+          play: "Listen",
+          pause: "Pause",
+          seek: "Seek",
+        },
+        points: [
+          {
+            title: "Speech recognition check",
+            text: "Every chunk is transcribed by GigaAM and compared with the text word by word. If words are missing, the chunk is synthesized again and the best attempt is kept.",
+          },
+          {
+            title: "Trimming the mumble",
+            text: "After a sentence XTTS sometimes adds a stray syllable, or goes quiet and then emits a short burst. The syllable is located by word timings from recognition, the burst by the long pause before it. A cut is kept only if the re-check passes.",
+          },
+          {
+            title: "Chunking for the model",
+            text: "Text is split by paragraphs and sentences, long sentences into equal parts, and very short pieces are glued to their neighbours. Sentences and paragraphs get pauses of different length.",
+          },
+          {
+            title: "Stress and ё",
+            text: "I found that the model does not know stress marks and turns them into an unknown token, which is where the swallowed syllables came from. Now the marks are stripped and ruaccent restores the letter ё.",
+          },
+          {
+            title: "Resume after a crash",
+            text: "State lives in state.json, so an out-of-memory error does not lose finished chunks. If chunking changes, old work is never mixed with new.",
+          },
+        ],
+        note: "The code is in a private repository. The sample above was narrated by this pipeline.",
       },
     ],
     featured: [

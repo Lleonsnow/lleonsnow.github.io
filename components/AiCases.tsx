@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AudioSample, type AudioSampleData } from "@/components/AudioSample";
 import { BotTerminal } from "@/components/BotTerminal";
 import { CountUp } from "@/components/CountUp";
 import { FlowGraph } from "@/components/FlowGraph";
@@ -25,7 +26,9 @@ export type CaseItem = {
   metrics?: readonly Metric[];
   stack?: string;
   visual?: "terminal" | "graph";
+  terminalTitle?: string;
   lines?: readonly string[];
+  audio?: AudioSampleData;
   gallery?: readonly string[];
   screens?: readonly Screen[];
   points?: readonly { title: string; text: string }[];
@@ -120,6 +123,7 @@ export function AiCases({
                       />
                     ) : item.visual === "terminal" ? (
                       <BotTerminal
+                        title={item.terminalTitle}
                         lines={item.lines ?? []}
                         caption={site.ui.caseLog}
                         replayLabel={site.ui.caseReplay}
@@ -127,6 +131,7 @@ export function AiCases({
                     ) : item.visual === "graph" ? (
                       <FlowGraph lines={item.lines ?? []} />
                     ) : null}
+                    {item.audio ? <AudioSample {...item.audio} /> : null}
                   </div>
                 )}
               </div>
