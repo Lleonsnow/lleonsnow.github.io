@@ -48,6 +48,7 @@ export function AudioSample({ src, length, peaks, title, meta, play, pause, seek
       <button
         type="button"
         className={styles.toggle}
+        data-cursor="play"
         onClick={toggle}
         aria-label={playing ? pause : play}
       >

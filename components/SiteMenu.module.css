@@ -1,0 +1,105 @@
+.menu {
+  position: fixed;
+  z-index: 2147482000;
+  min-width: 15.5rem;
+  padding-bottom: 0.35rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--highlight) 90%, var(--muted));
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(76, 210, 120, 0.07), transparent 70%),
+    rgba(2, 15, 13, 0.96);
+  box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  outline: none;
+  animation: menuIn 0.14s ease-out;
+  transform-origin: top left;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--highlight) 80%, transparent);
+  font: 0.72rem ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--highlight) 60%, var(--muted));
+}
+
+.dots span:first-child {
+  background: var(--accent);
+}
+
+.group {
+  padding: 0.3rem;
+}
+
+.group + .group {
+  border-top: 1px solid color-mix(in srgb, var(--highlight) 70%, transparent);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 88%, var(--muted));
+  font: inherit;
+  text-align: left;
+}
+
+.itemOn {
+  background: color-mix(in srgb, var(--highlight) 75%, transparent);
+  color: var(--accent);
+}
+
+.glyph {
+  width: 1.1rem;
+  font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  text-align: center;
+  color: var(--accent);
+}
+
+.label {
+  flex: 1;
+}
+
+.hint {
+  font: 0.7rem ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+.foot {
+  padding: 0.35rem 0.85rem 0.15rem;
+  font-size: 0.7rem;
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}

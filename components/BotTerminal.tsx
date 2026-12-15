@@ -80,7 +80,7 @@ export function BotTerminal({ title = "ai-job-apply", lines, caption, replayLabe
           <span />
         </span>
         <span className={styles.termTitle}>{title} · {caption}</span>
-        <button type="button" className={styles.replay} onClick={run}>
+        <button type="button" className={styles.replay} onClick={run} data-cursor="replay">
           ↻ {replayLabel}
         </button>
       </div>

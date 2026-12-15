@@ -1,0 +1,133 @@
+:global(html).siteCursor,
+:global(html).siteCursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 4 19.5 8.6 15.3 11.6 22 14.6 20.7 11.7 14.1 18 14.1Z' fill='%234cd278' stroke='%23041c19' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")
+      4 2,
+    auto;
+}
+
+:global(html).siteCursor input,
+:global(html).siteCursor textarea,
+:global(html).siteCursor [contenteditable="true"] {
+  cursor: text;
+}
+
+:global(html):has([data-cursor-lab]) .sat {
+  display: none;
+}
+
+.sat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  font: 600 12px/1 ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  color: var(--accent);
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+.sat[data-hidden] {
+  opacity: 0;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.12s ease;
+}
+
+.sat[data-pressed] .mark {
+  transform: scale(0.7);
+}
+
+.cross,
+.glyph,
+.caret {
+  grid-area: 1 / 1;
+}
+
+.cross {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  opacity: 0.85;
+}
+
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.cross::before {
+  left: 5.25px;
+  top: 0;
+  width: 1.5px;
+  height: 12px;
+}
+
+.cross::after {
+  top: 5.25px;
+  left: 0;
+  width: 12px;
+  height: 1.5px;
+}
+
+.glyph {
+  font-size: 13px;
+  text-shadow: 0 0 6px rgba(2, 15, 13, 0.9);
+}
+
+.caret {
+  display: none;
+  width: 7px;
+  height: 13px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.sat:not([data-state="idle"]) .cross {
+  display: none;
+}
+
+.sat[data-state="caret"] .caret {
+  display: block;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.label {
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--highlight) 90%, var(--muted));
+  background: rgba(2, 15, 13, 0.88);
+  white-space: pre;
+}
+
+.label:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+
+  .mark,
+  .sat {
+    transition: none;
+  }
+}
