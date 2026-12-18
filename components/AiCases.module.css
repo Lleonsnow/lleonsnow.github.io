@@ -300,11 +300,16 @@
 }
 
 .caret {
-  display: inline-block;
+  position: relative;
+}
+
+.caret::after {
+  content: "";
+  position: absolute;
+  bottom: -0.05em;
   width: 0.55em;
   height: 1.05em;
   margin-left: 0.1em;
-  vertical-align: -0.15em;
   background: var(--accent);
   animation: caretBlink 1s steps(1) infinite;
 }
@@ -442,7 +447,7 @@
   .case::after,
   .node,
   .packet,
-  .caret {
+  .caret::after {
     animation: none;
   }
 }

@@ -95,7 +95,12 @@ export function BotTerminal({ title = "ai-job-apply", lines, caption, replayLabe
               style={{ visibility: visible ? "visible" : "hidden" }}
             >
               {active ? line.slice(0, pos.char) : line}
-              {active ? <span className={styles.caret} /> : null}
+              {active && (
+                <>
+                  <span className={styles.caret} />
+                  <span style={{ visibility: "hidden" }}>{line.slice(pos.char)}</span>
+                </>
+              )}
             </div>
           );
         })}
