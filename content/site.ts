@@ -305,9 +305,9 @@ const copy = {
         lead: "Собрал конвейер, который превращает сценарий в готовую серию: кадры, видео сцен, озвучка, монтаж, субтитры. В основе своя сборка node-редактора генеративных графов, ноды монтажа и замены реплик я дописал сам. Готовые серии публикую и веду каналы на YouTube, Instagram, Telegram, VK, VK Видео и Rutube.",
         metrics: [
           { value: 6, label: "сериалов в работе" },
-          { value: 150, prefix: "≈", label: "сцен в 30 сценариях" },
-          { value: 25, prefix: "≈", label: "готовых серий" },
-          { value: 14.5, prefix: "$", decimals: 1, label: "себестоимость серии" },
+          { value: 100, suffix: "+", label: "фрагментов для монтажа" },
+          { value: 23, label: "готовые серии" },
+          { value: 66, prefix: "≈$", label: "бюджет на генерацию видео для серии" },
         ],
         stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
         visual: "graph",
@@ -327,7 +327,7 @@ const copy = {
           },
           {
             title: "Экономика серии",
-            text: "Черновик в 480p, финал в 720p, около $14,5 за серию. Стоимость генерации считается до запуска, по длительности клипа.",
+            text: "В среднем на серию длиной 2 минуты 15 секунд приходится 170 секунд черновых клипов. По списаниям GraphCraft секунда в 480p стоит 28 кредитов. Если один раз сгенерировать отобранные сцены в 720p по 63 кредита за секунду, вместе с черновиками получится около $66.",
           },
           {
             title: "Автосубтитры",
@@ -1192,9 +1192,9 @@ const copy = {
         lead: "I built a pipeline that turns a script into a finished episode: frames, scene videos, voices, editing, subtitles. It runs on my own build of a generative node editor; I wrote the editing and line-replacement nodes myself. I publish the episodes and run the channels on YouTube, Instagram, Telegram, VK, VK Video and Rutube.",
         metrics: [
           { value: 6, label: "series in progress" },
-          { value: 150, prefix: "≈", label: "scenes across 30 scripts" },
-          { value: 25, prefix: "≈", label: "finished episodes" },
-          { value: 14.5, prefix: "$", decimals: 1, label: "cost per episode" },
+          { value: 100, suffix: "+", label: "clips for editing" },
+          { value: 23, label: "finished episodes" },
+          { value: 66, prefix: "≈$", label: "video generation budget per episode" },
         ],
         stack: "NestJS · Prisma · BullMQ · React Flow · ffmpeg · Python · KIE.ai",
         visual: "graph",
@@ -1214,7 +1214,7 @@ const copy = {
           },
           {
             title: "Episode economics",
-            text: "Drafts in 480p, final in 720p, about $14.5 per episode. Generation cost is computed before the run, from clip duration.",
+            text: "An average 2-minute 15-second episode takes 170 seconds of draft footage. GraphCraft logs show a charge of 28 credits per second at 480p. One 720p pass over the selected scenes at 63 credits per second brings the estimated total to $66, including drafts.",
           },
           {
             title: "Auto subtitles",
