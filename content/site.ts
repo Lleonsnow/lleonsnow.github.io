@@ -13,6 +13,8 @@ const stack = [
   "Kafka",
   "Docker",
   "Nginx",
+  "GitHub Actions",
+  "GitLab CI",
   "Python",
   "FastAPI",
   "Laravel",
@@ -223,7 +225,7 @@ const copy = {
         period: "май – дек 2022",
         place: "Minority Rights Group",
         role: "Fullstack",
-        text: "Talk to Loop: Angular, Node.js, голосовые сценарии через Twilio, пайплайны на AWS.",
+        text: "Talk to Loop: Angular, Node.js, голосовые сценарии через Twilio, пайплайны на AWS, GitLab CI, задачи в Jira.",
       },
       {
         period: "авг 2021 – апр 2022",
@@ -350,12 +352,12 @@ const copy = {
         name: "Бот откликов",
         blurb:
           "Ищет вакансии на четырёх площадках, пишет письмо под каждую и ведёт переписку с работодателями.",
-        lead: "Написал его для собственного поиска работы. Бот читает вакансию целиком, сверяет её с моим опытом и пишет письмо только из того, что я делал на самом деле. Модель локальная, поэтому тексты вакансий и мои данные никуда не уходят.",
+        lead: "Написал его для собственного поиска работы. Бот читает вакансию целиком, сверяет её с моим опытом и пишет письмо только из того, что я делал на самом деле. Работает с локальной моделью или через API, модель меняется в настройках.",
         metrics: [
           { value: 4, label: "площадки: hh.ru, Хабр Карьера, Wellfound, Telegram" },
           { value: 6, label: "типов сообщений различает в чатах" },
-          { value: 10, prefix: "≈", label: "тыс. строк TypeScript" },
-          { value: 85, label: "тестов на Vitest" },
+          { value: 14, prefix: "≈", label: "тыс. строк TypeScript" },
+          { value: 180, prefix: ">", label: "тестов на Vitest" },
         ],
         stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
         visual: "terminal",
@@ -892,6 +894,38 @@ const copy = {
           "Микросервисы: приём событий в RabbitMQ с DLQ, батчевая запись в ClickHouse, алерты в Slack, Telegram и на почту.",
         url: null,
       },
+      {
+        name: "Протокол",
+        blurb: "Резюме и задачи по расшифровке встречи, тестовое задание",
+        stack: "Next.js · OpenRouter · Vitest · Playwright · GitHub Actions",
+        description:
+          "У каждой задачи есть цитата-источник из расшифровки. Eval-набор считает точность, время p50/p95 и цену запроса, на нём сравнил 6 моделей. Playwright проверяет и доступность через axe.",
+        url: "https://github.com/Lleonsnow/meeting-protocol",
+      },
+      {
+        name: "Платформа онлайн-курсов",
+        blurb: "Свой проект, в разработке",
+        stack: "NestJS · Prisma · Next.js · Three.js · Playwright",
+        description:
+          "Каталог, уроки, прогресс и сертификаты в PDF с QR-кодом. Вход через Яндекс ID и VK ID, второй фактор, админка с журналом действий. 18 файлов e2e-тестов на Playwright.",
+        url: null,
+      },
+      {
+        name: "Обработка фото и видео",
+        blurb: "Сегментация человека на готовых моделях, свой проект",
+        stack: "Python · PyTorch · OpenCV · SAM 2.1 · Mask R-CNN · MediaPipe",
+        description:
+          "Очередь задач на одной видеокарте и эталонные тесты. Telegram-бот и Mini App с квотами, оплата через Telegram Stars и Robokassa.",
+        url: null,
+      },
+      {
+        name: "Торговый бот",
+        blurb: "Исследовательский проект, тестовая сеть биржи",
+        stack: "Python · pandas · ccxt · Ollama · FinBERT · pytest",
+        description:
+          "Бэктест, walk-forward и бумажная торговля. Заявки восстанавливаются после сбоя, риск ограничен. Прогнозы строит локальная LLM, тональность новостей оценивает FinBERT.",
+        url: null,
+      },
     ],
     more: [
       {
@@ -1111,7 +1145,7 @@ const copy = {
         period: "May – Dec 2022",
         place: "Minority Rights Group",
         role: "Full-stack",
-        text: "Talk to Loop: Angular, Node.js, Twilio voice flows, AWS pipelines.",
+        text: "Talk to Loop: Angular, Node.js, Twilio voice flows, AWS pipelines, GitLab CI, tasks in Jira.",
       },
       {
         period: "Aug 2021 – Apr 2022",
@@ -1237,12 +1271,12 @@ const copy = {
         name: "Job application bot",
         blurb:
           "Finds vacancies on four platforms, writes a letter for each one and keeps up the conversation with employers.",
-        lead: "I wrote it for my own job search. The bot reads the whole vacancy, checks it against my experience and writes a letter only from things I have actually done. The model runs locally, so neither the vacancies nor my data leave my machine.",
+        lead: "I wrote it for my own job search. The bot reads the whole vacancy, checks it against my experience and writes a letter only from things I have actually done. It works with a local model or through an API, the model is a setting.",
         metrics: [
           { value: 4, label: "platforms: hh.ru, Habr Career, Wellfound, Telegram" },
           { value: 6, label: "message types told apart in chats" },
-          { value: 10, prefix: "≈", label: "k lines of TypeScript" },
-          { value: 85, label: "Vitest tests" },
+          { value: 14, prefix: "≈", label: "k lines of TypeScript" },
+          { value: 180, prefix: ">", label: "Vitest tests" },
         ],
         stack: "TypeScript · Playwright · SQLite · Zod · llama.cpp · Vitest",
         visual: "terminal",
@@ -1777,6 +1811,38 @@ const copy = {
         stack: "NestJS · RabbitMQ · ClickHouse · TypeScript",
         description:
           "Microservices: event ingest into RabbitMQ with a DLQ, batched writes to ClickHouse, alerts to Slack, Telegram and email.",
+        url: null,
+      },
+      {
+        name: "Meeting Protocol",
+        blurb: "Summary and action items from a meeting transcript, take-home task",
+        stack: "Next.js · OpenRouter · Vitest · Playwright · GitHub Actions",
+        description:
+          "Every action item has a source quote from the transcript. The eval set measures accuracy, p50/p95 latency and cost per request, I compared 6 models on it. Playwright also checks accessibility with axe.",
+        url: "https://github.com/Lleonsnow/meeting-protocol",
+      },
+      {
+        name: "Online course platform",
+        blurb: "Own project, in development",
+        stack: "NestJS · Prisma · Next.js · Three.js · Playwright",
+        description:
+          "Catalog, lessons, progress and PDF certificates with a QR code. Yandex ID and VK ID sign-in, second factor, admin panel with an audit log. 18 Playwright e2e test files.",
+        url: null,
+      },
+      {
+        name: "Photo and video processing",
+        blurb: "Person segmentation on ready-made models, own project",
+        stack: "Python · PyTorch · OpenCV · SAM 2.1 · Mask R-CNN · MediaPipe",
+        description:
+          "A job queue on a single GPU and golden tests. Telegram bot and Mini App with quotas, payments via Telegram Stars and Robokassa.",
+        url: null,
+      },
+      {
+        name: "Trading bot",
+        blurb: "Research project, exchange testnet",
+        stack: "Python · pandas · ccxt · Ollama · FinBERT · pytest",
+        description:
+          "Backtest, walk-forward and paper trading. Orders are recovered after a crash, risk is capped. A local LLM makes the forecasts, FinBERT scores news sentiment.",
         url: null,
       },
     ],
