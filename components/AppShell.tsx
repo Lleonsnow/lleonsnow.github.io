@@ -8,6 +8,7 @@ import { ScrollTop } from "@/components/ScrollTop";
 import { SiteCursor } from "@/components/SiteCursor";
 import { SiteMenu } from "@/components/SiteMenu";
 import { SkipLink } from "@/components/SkipLink";
+import { Snowfall } from "@/components/Snowfall";
 import { Spotlight } from "@/components/Spotlight";
 import { getSite } from "@/content/site";
 import type { ReactNode } from "react";
@@ -19,6 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <>
       <SkipLink />
       <CustomScrollbar />
+      <Snowfall />
       <Spotlight />
       <LocaleHtml />
       <ContactTheme />
